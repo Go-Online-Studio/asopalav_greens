@@ -171,7 +171,7 @@ export const PinnedSpaces: React.FC<PinnedSpacesProps> = ({
                         </div>
                         <div className="flex items-center gap-3 text-xs sm:text-sm xl:text-base text-[#D4AF37]/90 font-sans pt-2 border-t border-[#C5A880]/20">
                           <span className="w-1.5 h-1.5 rounded-full bg-[#C5A880] flex-none" />
-                          <span>Natural carpet grass • Grand baraat avenue • Sub-soil drainage</span>
+                          <span>Natural carpet grass • Sub-soil drainage</span>
                         </div>
                       </>
                     )}

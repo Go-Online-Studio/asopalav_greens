@@ -49,10 +49,10 @@ export const VENUES: Venue[] = [
     capacitySeated: 750,
     areaSqFt: 9000,
     heroImage: 'https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=2000&q=85',
-    secondaryImage: 'https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=1600&q=85',
+    secondaryImage: '/images/pexels-khaas-photographer-3700378-24334706.avif',
     diptych: [
-      'https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=1600&q=85',
-      'https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=1600&q=85',
+      '/images/Luxurious_Indian_Wedding_Mandap.avif',
+      '/images/pexels-khaas-photographer-3700378-24334706.avif',
     ],
     essencePoints: [
       'Expansive 9,000 sq. ft. clear-span layout with zero pillars for 100% open views',
@@ -101,23 +101,20 @@ export const VENUES: Venue[] = [
     heroImage: '/images/Lawn Area Decorations And Stage area.webp',
     secondaryImage: 'https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=1600&q=85',
     diptych: [
-      'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1600&q=85',
-      'https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=1600&q=85',
+      '/images/Luxurious_Nighttime_Wedding_Garden_Stage.avif',
+      '/images/pexels-khaas-photographer-3700378-24334706.avif',
     ],
     essencePoints: [
       '30,000 sq. ft. natural carpet lawn accommodating 1,200 seated guests under the open sky',
-      'Grand 60-foot tree-lined avenue designed for royal baraat entries and bridal processions',
       '10 adjacent luxury air-conditioned rooms for family preparation and wardrobe changes',
       'Underground sub-soil drainage ensuring dry, firm footing in all weather conditions',
       'Dedicated on-site parking area with valet service for main celebrations',
     ],
     hospitalityHighlights: [
       { title: 'Natural Carpet Grass Turf', description: 'Fresh, vibrant natural lawn bordered by mature native Asopalav trees and soft warm lighting.' },
-      { title: 'Grand Baraat Avenue', description: 'Expansive 60-foot arrival boulevard allowing royal baraat processions, vintage car entries, and brass bands.' },
       { title: 'Open-Air Mandap Setting', description: 'Elevated staging layout with unobstructed 360° sightlines for sacred pheras, drone cinematography, and fireworks.' },
       { title: 'Sub-Soil Drainage System', description: 'Underground drainage system ensuring firm, dry footing with no water accumulation.' },
       { title: '10 Private Luxury Family Rooms', description: 'Air-conditioned rooms situated right beside the lawn for wardrobe changes and family relaxation.' },
-      { title: '100% Step-Free Accessibility', description: 'Smooth, wheelchair-friendly paved walkways connecting arrival drop-off, lawns, dining pavilions, and restrooms.' },
     ],
     specs: [
       { label: 'Party Plot Area', value: '30,000 Sq. Ft.' },

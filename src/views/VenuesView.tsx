@@ -326,8 +326,6 @@ export const VenuesView: React.FC<VenuesViewProps> = ({
                       ) : (
                         <>
                           <li>• Sculpted natural Bermuda turf with engineered sub-soil drainage</li>
-                          <li>• 60-foot wide tree-lined grand baraat arrival boulevard</li>
-                          <li>• 100% barrier-free paved access connecting all celebration pavilions</li>
                         </>
                       )}
                     </ul>

@@ -261,7 +261,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onOpenInquiry })
                 <div className="rounded-3xl bg-[#F3EDE2] border border-[#C5A880]/40 overflow-hidden flex flex-col justify-between shadow-lg shadow-espresso-950/5 min-h-[520px]">
                   <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#2A1C16]">
                     <img
-                      src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=85"
+                      src="/images/Golden_Courtyard_Couple_Portrait.avif"
                       alt="Luxury Private Suites"
                       className="w-full h-full object-cover object-center"
                       loading="lazy"
@@ -338,7 +338,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onOpenInquiry })
                 <div className="rounded-3xl bg-[#F3EDE2] border border-[#C5A880]/40 overflow-hidden flex flex-col justify-between shadow-lg shadow-espresso-950/5 min-h-[520px]">
                   <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#2A1C16]">
                     <img
-                      src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=1200&q=85"
+                      src="/images/pexels-khaas-photographer-3700378-24334706.avif"
                       alt="Concert Staging and High-Capacity Power"
                       className="w-full h-full object-cover object-center"
                       loading="lazy"
@@ -380,7 +380,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onOpenInquiry })
             <div className="gsap-scale-in rounded-3xl bg-[#F3EDE2] border border-[#C5A880]/40 overflow-hidden group shadow-lg shadow-espresso-950/5 flex flex-col justify-between hover:shadow-2xl hover:border-[#721B24]/40 transition-all duration-500">
               <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#2A1C16]">
                 <img
-                  src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=85"
+                  src="/images/Golden_Courtyard_Couple_Portrait.avif"
                   alt="Luxury Private Suites"
                   className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
                   loading="lazy"
@@ -453,7 +453,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onOpenInquiry })
             <div className="gsap-scale-in rounded-3xl bg-[#F3EDE2] border border-[#C5A880]/40 overflow-hidden group shadow-lg shadow-espresso-950/5 flex flex-col justify-between hover:shadow-2xl hover:border-[#721B24]/40 transition-all duration-500">
               <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#2A1C16]">
                 <img
-                  src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=1200&q=85"
+                  src="/images/pexels-khaas-photographer-3700378-24334706.avif"
                   alt="Concert Staging and High-Capacity Power"
                   className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
                   loading="lazy"

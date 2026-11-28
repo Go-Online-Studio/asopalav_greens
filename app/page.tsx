@@ -116,7 +116,7 @@ export default function HomePage() {
             </div>
             <div className="relative h-64 sm:h-72 w-full overflow-hidden bg-[#2A1C16]">
               <img
-                src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1600&q=85"
+                src="/images/Golden_Courtyard_Couple_Portrait.avif"
                 alt="Bridal Preparation Suite"
                 className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
               />
@@ -186,7 +186,7 @@ export default function HomePage() {
             </div>
             <div className="relative h-64 sm:h-72 w-full overflow-hidden bg-[#2A1C16]">
               <img
-                src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=1600&q=85"
+                src="/images/Luxurious_Indian_Wedding_Mandap.avif"
                 alt="Opulent Tablescape"
                 className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
               />
