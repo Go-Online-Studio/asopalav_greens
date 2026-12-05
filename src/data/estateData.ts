@@ -74,14 +74,14 @@ export const VENUES: Venue[] = [
       { label: 'Banquet Seating', value: '750 Spacious Capacity' },
       { label: 'Accommodations', value: '10 Luxury Rooms' },
       { label: 'Parking', value: 'Ample Parking Space' },
-      { label: 'Valet Service', value: 'Available in Main Event' },
+      { label: 'Valet Service', value: 'Available' },
     ],
     highlights: [
       '9,000 sq. ft. clear-span indoor banquet',
       '750 spacious banquet seating capacity',
       '10 luxury air-conditioned en-suite rooms',
       'Ample dedicated on-site parking',
-      'Valet parking service available for main events',
+      'Valet parking service available',
     ],
     floorplanPdfName: 'Asopalav-Banquet-Spatial-Layout.pdf',
   },
@@ -121,16 +121,82 @@ export const VENUES: Venue[] = [
       { label: 'Lawn Seating', value: '1,200 Capacity' },
       { label: 'Accommodations', value: '10 Luxury Rooms' },
       { label: 'Parking', value: 'Ample Parking Space' },
-      { label: 'Valet Service', value: 'Available in Main Event' },
+      { label: 'Valet Service', value: 'Available' },
     ],
     highlights: [
       '30,000 sq. ft. manicured open-air party plot',
       '1,200 lawn seating capacity',
       '10 luxury air-conditioned en-suite rooms',
       'Ample dedicated on-site parking',
-      'Valet parking service available for main events',
+      'Valet parking service available',
     ],
     floorplanPdfName: 'Asopalav-Lawn-Spatial-Layout.pdf',
+  },
+];
+
+export type EventCategory =
+  | 'weddings'
+  | 'reception'
+  | 'sangeet-sandhya'
+  | 'mehendi'
+  | 'haldi'
+  | 'graha-shanti'
+  | 'birthday-party'
+  | 'corporate';
+
+export const EVENT_GALLERY_CATEGORIES: {
+  key: EventCategory;
+  label: string;
+  subtitle: string;
+  image: string;
+}[] = [
+  {
+    key: 'weddings',
+    label: 'Weddings',
+    subtitle: 'Grand Mandaps & Sacred Vows',
+    image: '/images/GalleryImages/Thumb/GalleryImages1.webp',
+  },
+  {
+    key: 'reception',
+    label: 'Reception',
+    subtitle: 'Royal Evenings & Banquets',
+    image: '/images/GalleryImages/Thumb/GalleryImages2.webp',
+  },
+  {
+    key: 'sangeet-sandhya',
+    label: 'Sangeet Sandhya',
+    subtitle: 'Starlit Music & Dance Nights',
+    image: '/images/GalleryImages/Thumb/GalleryImages7.webp',
+  },
+  {
+    key: 'mehendi',
+    label: 'Mehendi',
+    subtitle: 'Vibrant Floral & Courtyard Decor',
+    image: '/images/GalleryImages/Thumb/GalleryImages5.webp',
+  },
+  {
+    key: 'haldi',
+    label: 'Haldi',
+    subtitle: 'Golden Marigold & Sunlit Rituals',
+    image: '/images/GalleryImages/Thumb/GalleryImages9.webp',
+  },
+  {
+    key: 'graha-shanti',
+    label: 'Graha Shanti',
+    subtitle: 'Traditional Pooja & Ceremonies',
+    image: '/images/GalleryImages/Thumb/GalleryImages3.webp',
+  },
+  {
+    key: 'birthday-party',
+    label: 'Birthday Party',
+    subtitle: 'Milestone & Private Celebrations',
+    image: '/images/GalleryImages/Thumb/GalleryImages6.webp',
+  },
+  {
+    key: 'corporate',
+    label: 'Corporate',
+    subtitle: 'Galas, Conferences & Retreats',
+    image: '/images/GalleryImages/Thumb/Catering In lawn.webp',
   },
 ];
 
@@ -138,6 +204,7 @@ export interface GalleryItem {
   id: string;
   title: string;
   category: 'lawn' | 'banquet';
+  eventCategory: EventCategory;
   venue: 'Lawn' | 'Banquet';
   venueName: string;
   thumb: string;
@@ -149,6 +216,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     id: 'g1',
     title: 'Lawn Area Decorations & Stage',
     category: 'lawn',
+    eventCategory: 'weddings',
     venue: 'Lawn',
     venueName: 'The Lawn',
     thumb: '/images/GalleryImages/Thumb/Lawn Area Decorations And Stage area.webp',
@@ -158,6 +226,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     id: 'g2',
     title: 'Decorations & Seating Around Building',
     category: 'lawn',
+    eventCategory: 'reception',
     venue: 'Lawn',
     venueName: 'The Lawn',
     thumb: '/images/GalleryImages/Thumb/Decorations and Seating area Around Building.webp',
@@ -167,6 +236,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     id: 'g3',
     title: 'Catering in Lawn',
     category: 'lawn',
+    eventCategory: 'corporate',
     venue: 'Lawn',
     venueName: 'The Lawn',
     thumb: '/images/GalleryImages/Thumb/Catering In lawn.webp',
@@ -176,6 +246,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     id: 'g4',
     title: 'Royal Ivory Pavilion',
     category: 'lawn',
+    eventCategory: 'weddings',
     venue: 'Lawn',
     venueName: 'The Lawn',
     thumb: '/images/GalleryImages/Thumb/GalleryImages1.webp',
@@ -185,6 +256,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     id: 'g5',
     title: 'Colonnade & Grand Lawn',
     category: 'lawn',
+    eventCategory: 'reception',
     venue: 'Lawn',
     venueName: 'The Lawn',
     thumb: '/images/GalleryImages/Thumb/GalleryImages2.webp',
@@ -194,6 +266,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     id: 'g6',
     title: 'Shrinathji Sacred Mandap',
     category: 'lawn',
+    eventCategory: 'graha-shanti',
     venue: 'Lawn',
     venueName: 'The Lawn',
     thumb: '/images/GalleryImages/Thumb/GalleryImages3.webp',
@@ -203,6 +276,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     id: 'g7',
     title: 'Imperial Peach Mandap',
     category: 'banquet',
+    eventCategory: 'weddings',
     venue: 'Banquet',
     venueName: 'The Banquet',
     thumb: '/images/GalleryImages/Thumb/GalleryImages4.webp',
@@ -212,6 +286,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     id: 'g8',
     title: 'Pastel Blossom Stage',
     category: 'lawn',
+    eventCategory: 'mehendi',
     venue: 'Lawn',
     venueName: 'The Lawn',
     thumb: '/images/GalleryImages/Thumb/GalleryImages5.webp',
@@ -221,6 +296,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     id: 'g9',
     title: 'Botanical Arch Lounge',
     category: 'lawn',
+    eventCategory: 'birthday-party',
     venue: 'Lawn',
     venueName: 'The Lawn',
     thumb: '/images/GalleryImages/Thumb/GalleryImages6.webp',
@@ -230,6 +306,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     id: 'g10',
     title: 'Starlit Sangeet Arena',
     category: 'lawn',
+    eventCategory: 'sangeet-sandhya',
     venue: 'Lawn',
     venueName: 'The Lawn',
     thumb: '/images/GalleryImages/Thumb/GalleryImages7.webp',
@@ -239,6 +316,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     id: 'g11',
     title: 'Crystal Symphony Stage',
     category: 'banquet',
+    eventCategory: 'sangeet-sandhya',
     venue: 'Banquet',
     venueName: 'The Banquet',
     thumb: '/images/GalleryImages/Thumb/GalleryImages8.webp',
@@ -248,6 +326,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     id: 'g12',
     title: 'Golden Marigold Canopy',
     category: 'lawn',
+    eventCategory: 'haldi',
     venue: 'Lawn',
     venueName: 'The Lawn',
     thumb: '/images/GalleryImages/Thumb/GalleryImages9.webp',

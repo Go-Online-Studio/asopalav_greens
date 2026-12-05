@@ -6,7 +6,8 @@ import { HeroParallax } from '../components/HeroParallax';
 import { PinnedSpaces } from '../components/PinnedSpaces';
 import { WordReveal } from '../utils/animations';
 import { FAQSection } from '../components/FAQSection';
-import { Sparkles, Zap, Car, Crown } from 'lucide-react';
+import { Sparkles, Zap, Car, Crown, ArrowUpRight, ArrowRight } from 'lucide-react';
+import { EVENT_GALLERY_CATEGORIES } from '../data/estateData';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay, Pagination } from 'swiper/modules';
 import 'swiper/css';
@@ -186,7 +187,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onOpenInquiry })
           <div className="gsap-stagger pt-8 grid grid-cols-1 md:grid-cols-3 gap-8 xl:gap-12 border-y border-[#C5A880]/30 py-10 xl:py-14 max-w-4xl xl:max-w-6xl mx-auto">
             <div className="space-y-1 xl:space-y-2">
               <div className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-serif text-[#2A1C16] font-light tracking-tight">
-                39,000+ <span className="text-xl sm:text-2xl xl:text-3xl text-[#C5A880] font-normal">SQ. FT.</span>
+                40,000+ <span className="text-xl sm:text-2xl xl:text-3xl text-[#C5A880] font-normal">SQ. FT.</span>
               </div>
               <div className="text-xs xl:text-sm font-mono text-[#5C3D2E] tracking-widest uppercase">
                 Total Celebration Area
@@ -195,7 +196,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onOpenInquiry })
 
             <div className="space-y-1 xl:space-y-2 md:border-x md:border-[#C5A880]/30">
               <div className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-serif text-[#2A1C16] font-light tracking-tight">
-                1,950+ <span className="text-xl sm:text-2xl xl:text-3xl text-[#C5A880] font-normal">GUESTS</span>
+                1,500+ <span className="text-xl sm:text-2xl xl:text-3xl text-[#C5A880] font-normal">GUESTS</span>
               </div>
               <div className="text-xs xl:text-sm font-mono text-[#5C3D2E] tracking-widest uppercase">
                 Combined Guest Capacity
@@ -219,6 +220,24 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onOpenInquiry })
         onSelectVenue={(slug) => onNavigate(`/venues/${slug}`)}
         onOpenInquiry={(venueName) => onOpenInquiry(venueName)}
       />
+
+      {/* 3.5. 10 Luxury Rooms Highlight — Natural Cream bg-[#FAF7F2] */}
+      <section className="w-full bg-[#FAF7F2] py-14 sm:py-20 xl:py-24 border-b border-[#C5A880]/30">
+        <div className="px-4 sm:px-8 xl:px-12 max-w-4xl xl:max-w-5xl mx-auto text-center space-y-4 sm:space-y-5">
+          <div className="gsap-fade-up inline-flex items-center justify-center gap-2 text-xs xl:text-sm font-mono text-[#721B24] tracking-[0.25em] uppercase">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#721B24]" />
+            <span>10 LUXURY ROOMS • ON-SITE STAY</span>
+          </div>
+
+          <h2 className="text-3xl sm:text-5xl xl:text-6xl font-serif italic text-[#721B24] font-light tracking-tight">
+            <WordReveal text="Luxurious Rooms" />
+          </h2>
+
+          <p className="gsap-fade-up text-sm sm:text-base xl:text-lg text-[#5C3D2E] font-sans font-light leading-relaxed max-w-3xl mx-auto">
+            Celebrate weddings, milestone gatherings, and corporate retreats with our 10 finely appointed, spacious luxury rooms. Experience effortless comfort, attentive service, and warm hospitality throughout your stay.
+          </p>
+        </div>
+      </section>
 
       {/* 4. Facilities & Hospitality Support — Natural Cream bg-[#FAF7F2] */}
       <section className="w-full bg-[#FAF7F2] py-16 sm:py-24 xl:py-28">
@@ -311,9 +330,6 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onOpenInquiry })
                     <div className="absolute top-4 right-4 w-9 h-9 rounded-full bg-[#FAF7F2]/90 backdrop-blur-md border border-[#C5A880]/50 flex items-center justify-center text-[#721B24] shadow-md">
                       <Car className="w-4 h-4" />
                     </div>
-                    <div className="absolute bottom-3 left-4 right-4 text-[10px] font-mono text-[#FAF7F2]/90 tracking-wider">
-                      500+ CARS CAPACITY • 60 FT. BARAAT LANE • VALET PARKING
-                    </div>
                   </div>
 
                   <div className="p-6 flex flex-col justify-between flex-1 space-y-4">
@@ -322,11 +338,10 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onOpenInquiry })
                         SMOOTH ARRIVALS
                       </div>
                       <h3 className="text-2xl font-serif text-[#2A1C16] leading-tight">
-                        <WordReveal text="Valet Parking" /><br />
-                        <span className="italic font-normal text-[#C5A880]"><WordReveal text="(500+ Vehicles)" /></span>
+                        <WordReveal text="Valet Parking" />
                       </h3>
                       <p className="text-sm text-[#5C3D2E] font-sans font-light leading-relaxed">
-                        Dedicated drop-off areas and smooth entry-exit gates managed by professional valet staff. Includes parking for 500+ vehicles and an expansive 60-foot wide avenue for grand baraat processions.
+                        Dedicated drop-off areas and smooth entry-exit gates managed by professional valet staff. Includes ample on-site parking and an expansive avenue for grand baraat processions.
                       </p>
                     </div>
                   </div>
@@ -350,9 +365,6 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onOpenInquiry })
                     <div className="absolute top-4 right-4 w-9 h-9 rounded-full bg-[#FAF7F2]/90 backdrop-blur-md border border-[#C5A880]/50 flex items-center justify-center text-[#721B24] shadow-md">
                       <Zap className="w-4 h-4" />
                     </div>
-                    <div className="absolute bottom-3 left-4 right-4 text-[10px] font-mono text-[#FAF7F2]/90 tracking-wider">
-                      1,000 kVA POWER • DUAL GENERATORS • UNINTERRUPTED BACKUP
-                    </div>
                   </div>
 
                   <div className="p-6 flex flex-col justify-between flex-1 space-y-4">
@@ -365,7 +377,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onOpenInquiry })
                         <span className="italic font-normal"><WordReveal text="Setup Support" /></span>
                       </h3>
                       <p className="text-sm text-[#5C3D2E] font-sans font-light leading-relaxed">
-                        Reliable 1,000 kVA power supply with dual synchronized DG backup for flawless sound, stage lighting, and climate control. Designed to handle heavy LED walls, hydraulic stages, and full wedding production.
+                        Reliable high-capacity power supply with dual synchronized DG backup for flawless sound, stage lighting, and climate control. Designed to handle heavy LED walls, hydraulic stages, and full wedding production.
                       </p>
                     </div>
                   </div>
@@ -428,9 +440,6 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onOpenInquiry })
                 <div className="absolute top-4 right-4 sm:top-5 sm:right-5 w-10 h-10 rounded-full bg-[#FAF7F2]/90 backdrop-blur-md border border-[#C5A880]/50 flex items-center justify-center text-[#721B24] shadow-md group-hover:bg-[#721B24] group-hover:text-[#FAF7F2] transition-colors duration-300">
                   <Car className="w-5 h-5" />
                 </div>
-                <div className="absolute bottom-3 left-4 right-4 sm:bottom-4 sm:left-5 sm:right-5 text-[10px] sm:text-xs font-mono text-[#FAF7F2]/90 tracking-wider">
-                  500+ CARS CAPACITY • 60 FT. BARAAT LANE • VALET PARKING
-                </div>
               </div>
 
               <div className="p-6 sm:p-7 xl:p-8 flex flex-col justify-between flex-1">
@@ -439,11 +448,10 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onOpenInquiry })
                     SMOOTH ARRIVALS
                   </div>
                   <h3 className="text-xl lg:text-2xl xl:text-3xl font-serif text-[#2A1C16] leading-tight">
-                    <WordReveal text="Valet Parking" /><br />
-                    <span className="italic font-normal text-[#C5A880]"><WordReveal text="(500+ Vehicles)" /></span>
+                    <WordReveal text="Valet Parking" />
                   </h3>
                   <p className="gsap-fade-up text-sm lg:text-base text-[#5C3D2E] font-sans font-light leading-relaxed">
-                    Dedicated drop-off areas and smooth entry-exit gates managed by professional valet staff. Includes parking for 500+ vehicles and an expansive 60-foot wide avenue for grand baraat processions.
+                    Dedicated drop-off areas and smooth entry-exit gates managed by professional valet staff. Includes ample on-site parking and an expansive avenue for grand baraat processions.
                   </p>
                 </div>
               </div>
@@ -465,9 +473,6 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onOpenInquiry })
                 <div className="absolute top-4 right-4 sm:top-5 sm:right-5 w-10 h-10 rounded-full bg-[#FAF7F2]/90 backdrop-blur-md border border-[#C5A880]/50 flex items-center justify-center text-[#721B24] shadow-md group-hover:bg-[#721B24] group-hover:text-[#FAF7F2] transition-colors duration-300">
                   <Zap className="w-5 h-5" />
                 </div>
-                <div className="absolute bottom-3 left-4 right-4 sm:bottom-4 sm:left-5 sm:right-5 text-[10px] sm:text-xs font-mono text-[#FAF7F2]/90 tracking-wider">
-                  1,000 kVA POWER • DUAL GENERATORS • UNINTERRUPTED BACKUP
-                </div>
               </div>
 
               <div className="p-6 sm:p-7 xl:p-8 flex flex-col justify-between flex-1">
@@ -480,7 +485,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onOpenInquiry })
                     <span className="italic font-normal"><WordReveal text="Setup Support" /></span>
                   </h3>
                   <p className="gsap-fade-up text-sm lg:text-base text-[#5C3D2E] font-sans font-light leading-relaxed">
-                    Reliable 1,000 kVA power supply with dual synchronized DG backup for flawless sound, stage lighting, and climate control. Designed to handle heavy LED walls, hydraulic stages, and full wedding production.
+                    Reliable high-capacity power supply with dual synchronized DG backup for flawless sound, stage lighting, and climate control. Designed to handle heavy LED walls, hydraulic stages, and full wedding production.
                   </p>
                 </div>
               </div>
@@ -489,8 +494,69 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onOpenInquiry })
         </div>
       </section>
 
-      {/* 5. Frequently Asked Questions — Slightly Darker Cream bg-[#F3EDE2] */}
-      <FAQSection bg="darker" onOpenInquiry={() => onOpenInquiry()} />
+      {/* 4.5. Curated Gallery by Event Categories — Slightly Darker Cream bg-[#F3EDE2] */}
+      <section className="w-full bg-[#F3EDE2] py-16 sm:py-24 xl:py-28 border-t border-[#C5A880]/30">
+        <div className="px-4 sm:px-8 xl:px-12 max-w-7xl xl:max-w-[1440px] 2xl:max-w-[1680px] mx-auto">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 sm:mb-14">
+            <div className="space-y-3 xl:space-y-4 max-w-2xl">
+              <div className="gsap-fade-up flex items-center gap-2 text-xs xl:text-sm font-mono text-[#721B24] tracking-[0.25em] uppercase font-semibold">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#721B24]" />
+                <span>VISUAL ARCHIVE • CELEBRATION MOMENTS</span>
+              </div>
+              <h2 className="text-3xl sm:text-5xl xl:text-6xl font-serif text-[#2A1C16] font-light leading-tight">
+                <WordReveal text="CURATED" />{' '}
+                <span className="italic font-normal text-[#721B24]"><WordReveal text="GALLERY" /></span>
+              </h2>
+              <p className="gsap-fade-up text-sm sm:text-base xl:text-lg text-[#5C3D2E] font-sans font-light">
+                Explore real celebrations across our indoor banquet and lush open-air lawns — select any category to view its curated collection.
+              </p>
+            </div>
+
+            <button
+              onClick={() => onNavigate('/gallery')}
+              className="gsap-fade-up self-start md:self-auto px-6 py-3 rounded-full bg-[#2A1C16] hover:bg-[#721B24] text-[#FAF7F2] text-xs uppercase tracking-widest font-medium transition-all flex items-center gap-2 cursor-pointer shadow-md shrink-0"
+            >
+              <span>View Full Gallery</span>
+              <ArrowRight className="w-4 h-4 text-[#C5A880]" />
+            </button>
+          </div>
+
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5 xl:gap-6">
+            {EVENT_GALLERY_CATEGORIES.map((cat) => (
+              <button
+                key={cat.key}
+                type="button"
+                onClick={() => onNavigate(`/gallery?category=${cat.key}`)}
+                className="gsap-scale-in group relative aspect-[4/3] rounded-2xl sm:rounded-3xl overflow-hidden border border-[#C5A880]/40 bg-[#2A1C16] shadow-md hover:shadow-2xl transition-all duration-500 text-left cursor-pointer"
+              >
+                <img
+                  src={cat.image}
+                  alt={cat.label}
+                  loading="lazy"
+                  className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#2A1C16]/90 via-[#2A1C16]/25 to-transparent" />
+
+                <div className="absolute top-3 right-3 sm:top-4 sm:right-4 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#FAF7F2]/90 backdrop-blur-md border border-[#C5A880]/50 flex items-center justify-center text-[#721B24] group-hover:bg-[#721B24] group-hover:text-[#FAF7F2] transition-colors duration-300 shadow-md">
+                  <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                </div>
+
+                <div className="absolute bottom-3 left-3 right-3 sm:bottom-5 sm:left-5 sm:right-5 space-y-0.5 sm:space-y-1">
+                  <div className="text-[9px] sm:text-[10px] font-mono text-[#D4AF37] uppercase tracking-widest truncate">
+                    {cat.subtitle}
+                  </div>
+                  <h3 className="text-base sm:text-xl xl:text-2xl font-serif font-normal text-[#FAF7F2] leading-snug">
+                    {cat.label}
+                  </h3>
+                </div>
+              </button>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 5. Frequently Asked Questions — Natural Cream bg-[#FAF7F2] */}
+      <FAQSection bg="natural" onOpenInquiry={() => onOpenInquiry()} />
 
       {/* 6. The Final Invitation: Deep Wine-Red Banner — Natural Cream bg-[#FAF7F2] */}
       <section className="w-full bg-[#FAF7F2] py-14 sm:py-20 xl:py-24">

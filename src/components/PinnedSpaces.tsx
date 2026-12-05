@@ -124,7 +124,7 @@ export const PinnedSpaces: React.FC<PinnedSpacesProps> = ({
                         <div className="flex items-center gap-3 text-sm sm:text-base xl:text-lg text-[#FAF7F2]/90 font-sans">
                           <span className="w-2.5 h-2.5 rounded-full bg-[#D4AF37] flex-none" />
                           <span className="font-semibold text-[#D4AF37]">9,000 sq.ft</span>
-                          <span className="text-[#F3EDE2]/60">• Clear-span indoor hall</span>
+                          <span className="text-[#F3EDE2]/60">• Piller less indoor hall</span>
                         </div>
                         <div className="flex items-center gap-3 text-sm sm:text-base xl:text-lg text-[#FAF7F2]/90 font-sans">
                           <span className="w-2.5 h-2.5 rounded-full bg-[#D4AF37] flex-none" />
@@ -140,7 +140,7 @@ export const PinnedSpaces: React.FC<PinnedSpacesProps> = ({
                         </div>
                         <div className="flex items-center gap-3 text-sm sm:text-base xl:text-lg text-[#FAF7F2]/90 font-sans">
                           <span className="w-2.5 h-2.5 rounded-full bg-[#D4AF37] flex-none" />
-                          <span>Vallet parking available in main event</span>
+                          <span>Valet parking available</span>
                         </div>
                         <div className="flex items-center gap-3 text-xs sm:text-sm xl:text-base text-[#D4AF37]/90 font-sans pt-2 border-t border-[#C5A880]/20">
                           <span className="w-1.5 h-1.5 rounded-full bg-[#C5A880] flex-none" />
@@ -167,7 +167,7 @@ export const PinnedSpaces: React.FC<PinnedSpacesProps> = ({
                         </div>
                         <div className="flex items-center gap-3 text-sm sm:text-base xl:text-lg text-[#FAF7F2]/90 font-sans">
                           <span className="w-2.5 h-2.5 rounded-full bg-[#D4AF37] flex-none" />
-                          <span>Vallet parking available in main event</span>
+                          <span>Valet parking available</span>
                         </div>
                         <div className="flex items-center gap-3 text-xs sm:text-sm xl:text-base text-[#D4AF37]/90 font-sans pt-2 border-t border-[#C5A880]/20">
                           <span className="w-1.5 h-1.5 rounded-full bg-[#C5A880] flex-none" />

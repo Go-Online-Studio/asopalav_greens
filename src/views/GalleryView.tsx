@@ -6,7 +6,7 @@ import Masonry from 'masonry-layout';
 import imagesLoaded from 'imagesloaded';
 import { Fancybox } from '@fancyapps/ui';
 import '@fancyapps/ui/dist/fancybox/fancybox.css';
-import { GALLERY_ITEMS } from '../data/estateData';
+import { GALLERY_ITEMS, EVENT_GALLERY_CATEGORIES, EventCategory } from '../data/estateData';
 import { WordReveal } from '../utils/animations';
 import { Maximize2, Sparkles, Phone } from 'lucide-react';
 
@@ -16,6 +16,7 @@ if (typeof window !== 'undefined') {
 
 interface GalleryViewProps {
   onOpenInquiry: (venue?: string) => void;
+  initialFilter?: 'all' | EventCategory;
 }
 
 // Compute responsive gutter size based on device viewport space
@@ -29,22 +30,28 @@ const getGutterSize = (): number => {
   return 32;                       // Ultra-wide display: 32px gutter
 };
 
-export const GalleryView: React.FC<GalleryViewProps> = ({ onOpenInquiry }) => {
-  const [selectedFilter, setSelectedFilter] = useState<'all' | 'lawn' | 'banquet'>('all');
+export const GalleryView: React.FC<GalleryViewProps> = ({
+  onOpenInquiry,
+  initialFilter = 'all',
+}) => {
+  const [selectedFilter, setSelectedFilter] = useState<'all' | EventCategory>(initialFilter);
   const [isMasonryReady, setIsMasonryReady] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const gridRef = useRef<HTMLDivElement>(null);
   const masonryInstance = useRef<any>(null);
 
-  const filters = [
+  useEffect(() => {
+    setSelectedFilter(initialFilter);
+  }, [initialFilter]);
+
+  const filters: { key: 'all' | EventCategory; label: string }[] = [
     { key: 'all', label: 'All Photos' },
-    { key: 'lawn', label: 'Lawn' },
-    { key: 'banquet', label: 'Banquet' },
-  ] as const;
+    ...EVENT_GALLERY_CATEGORIES.map((c) => ({ key: c.key, label: c.label })),
+  ];
 
   const filteredItems = selectedFilter === 'all'
     ? GALLERY_ITEMS
-    : GALLERY_ITEMS.filter((item) => item.category === selectedFilter);
+    : GALLERY_ITEMS.filter((item) => item.eventCategory === selectedFilter);
 
   // 1. Reinitialize Masonry calculation function
   const reinitMasonry = useCallback(() => {
@@ -219,23 +226,23 @@ export const GalleryView: React.FC<GalleryViewProps> = ({ onOpenInquiry }) => {
       {/* Editorial Header — Natural Cream bg-[#FAF7F2] */}
       <section className="w-full bg-[#FAF7F2] pt-12 sm:pt-20 pb-12 border-b border-[#C5A880]/30">
         <div className="px-4 sm:px-8 xl:px-12 max-w-7xl xl:max-w-[1440px] 2xl:max-w-[1680px] mx-auto">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-8">
-            <div className="space-y-4 max-w-3xl xl:max-w-4xl">
+          <div className="flex flex-col gap-6 sm:gap-8">
+            <div className="space-y-4 max-w-5xl">
               <div className="gsap-fade-up flex items-center gap-2 text-xs xl:text-sm font-mono text-[#721B24] tracking-[0.25em] uppercase">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#721B24]" />
                 PHOTO GALLERY
               </div>
-              <h1 className="text-4xl sm:text-6xl lg:text-7xl xl:text-8xl 2xl:text-9xl font-serif text-[#2A1C16] font-light leading-[1.04]">
+              <h1 className="text-4xl sm:text-6xl lg:text-7xl xl:text-8xl font-serif text-[#2A1C16] font-light leading-[1.04]">
                 <WordReveal text="THE EVENT" />{' '}
                 <span className="italic font-normal"><WordReveal text="GALLERY" /></span>
               </h1>
-              <p className="gsap-fade-up text-sm sm:text-base xl:text-lg text-[#5C3D2E] font-sans font-light leading-relaxed">
+              <p className="gsap-fade-up text-sm sm:text-base xl:text-lg text-[#5C3D2E] font-sans font-light leading-relaxed max-w-3xl">
                 Explore real wedding celebrations, grand stage setups, and evening decor across our banquet hall and lush party plot.
               </p>
             </div>
 
-            {/* Filter Buttons: All, Lawn, Banquet */}
-            <div className="gsap-fade-up flex flex-wrap items-center gap-1.5 sm:gap-2 xl:gap-3">
+            {/* Filter Buttons Row */}
+            <div className="gsap-fade-up flex flex-wrap items-center gap-2 sm:gap-2.5 xl:gap-3 pt-2">
               {filters.map((f) => (
                 <button
                   key={f.key}

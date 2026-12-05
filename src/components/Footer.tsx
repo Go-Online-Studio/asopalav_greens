@@ -82,9 +82,6 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenInquiry }) => 
               <span>•</span>
               <span>32 MIN FROM BDQ AIRPORT</span>
             </div>
-            <div className="text-xs xl:text-sm font-mono text-[#D4AF37] pt-1">
-              ✓ Wheelchair Accessible Parking & Entrances/Exits
-            </div>
           </div>
 
           {/* Col 7-9: Navigation */}
@@ -106,7 +103,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenInquiry }) => 
                   onClick={() => onNavigate('/venues/banquet')}
                   className="hover:text-[#C5A880] transition-colors cursor-pointer"
                 >
-                  The Banquet (9,000 Sq. Ft.)
+                  The Banquet
                 </button>
               </li>
               <li>
@@ -114,7 +111,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenInquiry }) => 
                   onClick={() => onNavigate('/venues/lawn')}
                   className="hover:text-[#C5A880] transition-colors cursor-pointer"
                 >
-                  The Lawn (Party Plot 30,000 Sq. Ft.)
+                  The Lawn
                 </button>
               </li>
               <li>
@@ -131,6 +128,14 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenInquiry }) => 
                   className="hover:text-[#C5A880] transition-colors cursor-pointer"
                 >
                   Gallery
+                </button>
+              </li>
+              <li>
+                <button
+                  onClick={() => onNavigate('/about')}
+                  className="hover:text-[#C5A880] transition-colors cursor-pointer"
+                >
+                  About Us
                 </button>
               </li>
               <li>

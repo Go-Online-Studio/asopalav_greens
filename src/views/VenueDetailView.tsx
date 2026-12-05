@@ -250,8 +250,8 @@ export const VenueDetailView: React.FC<VenueDetailViewProps> = ({
                       <div className="flex items-start gap-3">
                         <CheckCircle2 className="w-4 h-4 xl:w-5 xl:h-5 text-[#721B24] mt-0.5 flex-none" />
                         <div>
-                          <div className="font-semibold text-[#2A1C16]">Valet parking available in main event</div>
-                          <div className="text-xs xl:text-sm text-[#5C3D2E]">Dedicated valet parking service for primary celebrations</div>
+                          <div className="font-semibold text-[#2A1C16]">Valet parking available</div>
+                          <div className="text-xs xl:text-sm text-[#5C3D2E]">Dedicated valet parking service for all celebrations</div>
                         </div>
                       </div>
                     </>
@@ -288,8 +288,8 @@ export const VenueDetailView: React.FC<VenueDetailViewProps> = ({
                       <div className="flex items-start gap-3">
                         <CheckCircle2 className="w-4 h-4 xl:w-5 xl:h-5 text-[#721B24] mt-0.5 flex-none" />
                         <div>
-                          <div className="font-semibold text-[#2A1C16]">Valet parking available in main event</div>
-                          <div className="text-xs xl:text-sm text-[#5C3D2E]">Dedicated valet parking service for primary celebrations</div>
+                          <div className="font-semibold text-[#2A1C16]">Valet parking available</div>
+                          <div className="text-xs xl:text-sm text-[#5C3D2E]">Dedicated valet parking service for all celebrations</div>
                         </div>
                       </div>
                     </>

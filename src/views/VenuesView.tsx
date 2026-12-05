@@ -173,9 +173,9 @@ export const VenuesView: React.FC<VenuesViewProps> = ({
         const isDarker = idx % 2 === 0; // Space 01 is darker cream, Space 02 is natural cream
 
         return (
-          <section
-            key={venue.slug}
-            id={`space-${venue.slug}`}
+          <React.Fragment key={venue.slug}>
+            <section
+              id={`space-${venue.slug}`}
             className={`w-full py-16 sm:py-24 xl:py-28 border-b border-[#C5A880]/30 scroll-mt-24 transition-colors ${
               isDarker ? 'bg-[#F3EDE2]' : 'bg-[#FAF7F2]'
             }`}
@@ -281,7 +281,7 @@ export const VenuesView: React.FC<VenuesViewProps> = ({
                           </div>
                           <div className="flex items-center gap-3">
                             <span className="w-2.5 h-2.5 rounded-full bg-[#721B24] flex-none" />
-                            <span>Vallet parking available in main event</span>
+                            <span>Valet parking available</span>
                           </div>
                         </>
                       ) : (
@@ -304,7 +304,7 @@ export const VenuesView: React.FC<VenuesViewProps> = ({
                           </div>
                           <div className="flex items-center gap-3">
                             <span className="w-2.5 h-2.5 rounded-full bg-[#721B24] flex-none" />
-                            <span>Vallet parking available in main event</span>
+                            <span>Valet parking available</span>
                           </div>
                         </>
                       )}
@@ -320,12 +320,13 @@ export const VenuesView: React.FC<VenuesViewProps> = ({
                       {isBanquet ? (
                         <>
                           <li>• Clear-span pillarless hall ensuring 360° stage visibility from all seating</li>
-                          <li>• Multi-zone centralized climate control for comfortable celebrations in any season</li>
+                          <li>• Multi-zone climate control for comfortable celebrations in any season</li>
                           <li>• Dedicated indoor dining promenade designed for smooth buffet and live counter flow</li>
                         </>
                       ) : (
                         <>
-                          <li>• Sculpted natural Bermuda turf with engineered sub-soil drainage</li>
+                          <li>• Lush green lawns</li>
+                          <li>• Dedicated entry for lawn room and banquet hall</li>
                         </>
                       )}
                     </ul>
@@ -352,6 +353,101 @@ export const VenuesView: React.FC<VenuesViewProps> = ({
               </div>
             </div>
           </section>
+
+            {isBanquet && (
+              <section
+                aria-label="Hall Specifications"
+                className="w-full py-12 sm:py-16 xl:py-20 bg-[#FAF7F2] border-b border-[#C5A880]/30"
+              >
+                <div className="px-4 sm:px-8 xl:px-12 max-w-7xl xl:max-w-[1440px] 2xl:max-w-[1680px] mx-auto">
+                  <div className="mb-8 sm:mb-10">
+                    <div className="text-[11px] xl:text-xs font-mono text-[#721B24] tracking-[0.25em] uppercase mb-2">
+                      INDOOR BANQUET • CAPACITY &amp; DIMENSIONS
+                    </div>
+                    <h3 className="text-2xl sm:text-3xl xl:text-4xl font-serif italic text-[#2A1C16] font-light tracking-tight">
+                      Specifications - The Banquet
+                    </h3>
+                  </div>
+
+                  {/* Desktop / Tablet Horizontal Table */}
+                  <div className="hidden md:block overflow-x-auto">
+                    <table className="w-full text-center border-collapse">
+                      <thead>
+                        <tr className="border-b border-[#C5A880]/50">
+                          {[
+                            'Dimensions',
+                            'Area(sq. ft.)',
+                            'Theatre',
+                            'Classroom',
+                            'Round Table 6 ft',
+                            'Crescent',
+                            'Reception',
+                            'Events',
+                          ].map((header) => (
+                            <th
+                              key={header}
+                              className="py-3.5 px-3 text-xs lg:text-sm xl:text-base font-sans font-semibold text-[#721B24] tracking-wide whitespace-nowrap"
+                            >
+                              {header}
+                            </th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          {[
+                            '120 x 75 x 17',
+                            '9000',
+                            '600',
+                            '200',
+                            '300',
+                            '240',
+                            '800',
+                            '400',
+                          ].map((value, i) => (
+                            <td
+                              key={i}
+                              className="py-4 px-3 text-sm lg:text-base xl:text-lg font-sans text-[#5C3D2E] whitespace-nowrap"
+                            >
+                              {value}
+                            </td>
+                          ))}
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+
+                  {/* Mobile Responsive Row List */}
+                  <div className="md:hidden rounded-2xl border border-[#C5A880]/40 overflow-hidden bg-[#FAF7F2]">
+                    {[
+                      { label: 'Dimensions', value: '120 x 75 x 17' },
+                      { label: 'Area(sq. ft.)', value: '9000' },
+                      { label: 'Theatre', value: '600' },
+                      { label: 'Classroom', value: '200' },
+                      { label: 'Round Table 6 ft', value: '300' },
+                      { label: 'Crescent', value: '240' },
+                      { label: 'Reception', value: '800' },
+                      { label: 'Events', value: '400' },
+                    ].map((row, i) => (
+                      <div
+                        key={row.label}
+                        className={`flex items-center justify-between px-4 py-3 text-sm ${
+                          i % 2 === 0 ? 'bg-[#F3EDE2]/60' : 'bg-[#FAF7F2]'
+                        } border-b border-[#C5A880]/20 last:border-b-0`}
+                      >
+                        <span className="font-sans font-semibold text-[#721B24]">
+                          {row.label}
+                        </span>
+                        <span className="font-sans text-[#5C3D2E] font-medium">
+                          {row.value}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </section>
+            )}
+          </React.Fragment>
         );
       })}
 

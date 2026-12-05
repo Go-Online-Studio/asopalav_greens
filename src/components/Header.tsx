@@ -27,6 +27,7 @@ export const Header: React.FC<HeaderProps> = ({
 
   const navLinks = [
     { label: 'Home', path: '/' },
+    { label: 'About', path: '/about' },
     { label: 'Spaces', path: '/venues' },
     { label: 'Gallery', path: '/gallery' },
     { label: 'Contact', path: '/contact' },

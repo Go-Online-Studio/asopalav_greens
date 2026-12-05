@@ -32,7 +32,7 @@ const HERO_SLIDES: HeroSlide[] = [
   {
     id: 'slide-building-lawn',
     subtitle: '10 Luxury En-Suite Rooms & Lawn',
-    title: 'Private Family Stays with Lawn Seating & Decor',
+    title: 'Warm Banquet & Lawn Spaces for Private Celebrations, Exhibitions & Corporate Events',
     desktopImage: '/images/Banner1.avif',
     mobileImage: '/images/BannerMob1.avif',
     alt: 'Asopalav Greens estate stay building with 10 luxury rooms and decorated lawn seating area',
@@ -60,7 +60,7 @@ const HERO_SLIDES: HeroSlide[] = [
 
 // Unified heading typography class ensuring identical visual size regardless of h1 or h2 tag
 const HEADING_TYPOGRAPHY_CLASS =
-  'text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-serif text-[#FAF7F2] font-normal leading-[1.14] sm:leading-[1.12] tracking-tight max-w-2xl lg:max-w-3xl drop-shadow-lg';
+  'text-2xl sm:text-4xl md:text-3xl lg:text-4xl font-serif text-[#FAF7F2] font-normal leading-[1.14] sm:leading-[1.12] tracking-tight max-w-2xl lg:max-w-3xl drop-shadow-lg';
 
 interface HeroParallaxProps {
   onExploreSpaces?: () => void;

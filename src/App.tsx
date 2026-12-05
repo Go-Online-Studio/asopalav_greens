@@ -7,6 +7,8 @@ import { HomeView } from './views/HomeView';
 import { VenuesView } from './views/VenuesView';
 import { VenueDetailView } from './views/VenueDetailView';
 import { GalleryView } from './views/GalleryView';
+import { EventCategory } from './data/estateData';
+import { AboutView } from './views/AboutView';
 import { ContactView } from './views/ContactView';
 import { FloatingActionButtons } from './components/FloatingActionButtons';
 import { getWhatsAppUrl, debounce } from './utils/whatsapp';
@@ -87,8 +89,10 @@ export default function App() {
 
   // Route matching logic
   const renderCurrentView = () => {
-    if (currentPath.startsWith('/venues/')) {
-      const slug = currentPath.replace('/venues/', '').replace(/\/$/, '');
+    const [basePath, queryString = ''] = currentPath.split('?');
+
+    if (basePath.startsWith('/venues/')) {
+      const slug = basePath.replace('/venues/', '').replace(/\/$/, '');
       return (
         <VenueDetailView
           slug={slug}
@@ -98,7 +102,7 @@ export default function App() {
       );
     }
 
-    if (currentPath === '/venues' || currentPath === '/venues/') {
+    if (basePath === '/venues' || basePath === '/venues/') {
       return (
         <VenuesView
           onNavigate={handleNavigate}
@@ -108,11 +112,21 @@ export default function App() {
       );
     }
 
-    if (currentPath === '/gallery' || currentPath === '/gallery/') {
-      return <GalleryView onOpenInquiry={handleOpenInquiry} />;
+    if (basePath === '/gallery' || basePath === '/gallery/') {
+      const categoryParam = new URLSearchParams(queryString).get('category') as EventCategory | null;
+      return (
+        <GalleryView
+          onOpenInquiry={handleOpenInquiry}
+          initialFilter={categoryParam || 'all'}
+        />
+      );
     }
 
-    if (currentPath === '/contact' || currentPath === '/contact/') {
+    if (basePath === '/about' || basePath === '/about/') {
+      return <AboutView onNavigate={handleNavigate} onOpenInquiry={handleOpenInquiry} />;
+    }
+
+    if (basePath === '/contact' || basePath === '/contact/') {
       return <ContactView onOpenInquiry={handleOpenInquiry} />;
     }
 

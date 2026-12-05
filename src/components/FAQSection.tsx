@@ -25,13 +25,13 @@ export const FAQS: FAQItem[] = [
   {
     question: 'What amenities and facilities are available at Asopalav Greens?',
     answer:
-      'Asopalav Greens provides comprehensive amenities for weddings and celebrations, including Wheelchair Accessible Parking, Entrances, and Exits, 10 luxury air-conditioned en-suite rooms for family preparation, 100% dual DG power backup, Valet Parking for 500+ cars, dedicated catering and cooking areas, and High-Capacity Power & Rigging support.',
+      'Asopalav Greens provides comprehensive amenities for weddings and celebrations, Entrances, and Exits, 10 luxury air-conditioned en-suite rooms for Family preparation and 100% DG power backup, Valet Parking, dedicated catering and cooking areas.',
     category: 'Amenities',
   },
   {
     question: 'What is the typical size and capacity of the event spaces?',
     answer:
-      'Asopalav Greens features two versatile event spaces: The Banquet offers 9,000 sq. ft. of indoor pillarless space with seating for up to 750 guests, while The Lawn party plot covers 30,000 sq. ft. with 1,200 lawn seating capacity. Both spaces feature 10 luxury air-conditioned rooms, ample on-site guest parking, and valet service during main events. Venues can be reserved independently or together for multi-day weddings.',
+      'Asopalav Greens features two versatile event spaces: The Banquet offers 9,000 sq. ft. of indoor pillarless space with seating for up to 750 guests, while The Lawn party plot covers 30,000 sq. ft. of lush green lawns with theatre seating and a 1,200-person event capacity. Both spaces feature 10 luxury air-conditioned rooms, ample on-site guest parking, and valet service. Venues can be reserved independently or together for multi-day weddings.',
     category: 'Venues',
   },
   {
@@ -43,13 +43,15 @@ export const FAQS: FAQItem[] = [
   {
     question: 'Can I customise the decoration, mandap, and catering setup?',
     answer:
-      'Yes. Asopalav Greens allows complete customization of event decor, floral setups, concert lighting, and mandaps. We provide pre-decorated setup options as well as full freedom to collaborate with your chosen wedding decorators and caterers.',
+      'Yes. Asopalav Greens allows complete customization of event decor, floral setups, concert lighting, and mandaps. We provide pre-decorated setup options as well as Guests have complete freedom to bring in and coordinate with their chosen caterers for the event setup.',
+
+      
     category: 'Customization',
   },
   {
     question: 'How can I contact Asopalav Greens Banquet & Party Plot in Vadodara?',
     answer:
-      'You can reach our team via telephone at +91 81550 89958 / +91 98985 63788 or WhatsApp, or visit us in person at Sevasi - Canal Rd, opp. Athletes Arena, near Jalsa Apartment, Sevasi, Vadodara, Gujarat 391101 (Google Plus Code: 845F+J3 Vadodara).',
+      'You can reach our team via telephone at +91 81550 89958 / +91 98985 63788 or WhatsApp, or visit us in person at Sevasi - Canal Rd, opp. Athletes Arena, near Jalsa Apartment, Sevasi canal road, Vadodara, Gujarat 391101 (Google Plus Code: 845F+J3 Vadodara).',
     category: 'Contact',
   },
 ];

@@ -17,10 +17,9 @@ interface ContactViewProps {
 
 export const ContactView: React.FC<ContactViewProps> = ({ onOpenInquiry }) => {
   const [celebrationType, setCelebrationType] = useState('Wedding & Reception');
-  const [preferredVenue, setPreferredVenue] = useState('The Banquet (9,000 Sq. Ft.)');
   const [guestCount, setGuestCount] = useState(1200);
   const [preferredDate, setPreferredDate] = useState(() => new Date().toISOString().split('T')[0]);
-  const [timeSlot, setTimeSlot] = useState('Evening Celebration (05:00 PM – Midnight)');
+  const [timeSlot, setTimeSlot] = useState('Evening Celebration (04:00 PM – 11:30 PM)');
   const [patronName, setPatronName] = useState('');
   const [contactNumber, setContactNumber] = useState('');
   const [patronEmail, setPatronEmail] = useState('');
@@ -33,9 +32,6 @@ export const ContactView: React.FC<ContactViewProps> = ({ onOpenInquiry }) => {
     const errs: { [key: string]: string } = {};
     if (!celebrationType.trim()) {
       errs.celebrationType = 'Please select a type of celebration.';
-    }
-    if (!preferredVenue.trim()) {
-      errs.preferredVenue = 'Please select your preferred venue space.';
     }
     if (!preferredDate) {
       errs.preferredDate = 'Please select your preferred date.';
@@ -64,14 +60,14 @@ export const ContactView: React.FC<ContactViewProps> = ({ onOpenInquiry }) => {
     if (!validateForm()) return;
 
     // Direct WhatsApp dispatch with structured message (dynamically mobile vs desktop)
-    const msg = `Hello Asopalav Greens team,\n\nI wish to inquire about booking the venue.\n• Name: ${patronName.trim()}\n• Phone: ${contactNumber.trim()}\n• Email: ${patronEmail.trim() || 'Not provided'}\n• Celebration: ${celebrationType}\n• Venue: ${preferredVenue}\n• Guests: ${guestCount}\n• Preferred Date: ${preferredDate}\n• Timing: ${timeSlot}${specialRemarks.trim() ? `\n• Notes: ${specialRemarks.trim()}` : ''}\n\nPlease share venue details and date availability.`;
+    const msg = `Hello Asopalav Greens team,\n\nI wish to inquire about booking the venue.\n• Name: ${patronName.trim()}\n• Phone: ${contactNumber.trim()}\n• Email: ${patronEmail.trim() || 'Not provided'}\n• Celebration: ${celebrationType}\n• Guests: ${guestCount}\n• Preferred Date: ${preferredDate}\n• Timing: ${timeSlot}${specialRemarks.trim() ? `\n• Notes: ${specialRemarks.trim()}` : ''}\n\nPlease share venue details and date availability.`;
     openWhatsApp(msg);
 
     setSubmitted(true);
   };
 
   const handleWhatsAppChat = () => {
-    const msg = `Hello Asopalav Greens team,\n\nI wish to arrange a venue visit.\n• Name: ${patronName || 'Prospective Host'}\n• Celebration: ${celebrationType}\n• Venue: ${preferredVenue}\n• Guests: ${guestCount}\n• Preferred Date: ${preferredDate}\n\nPlease let me know the available time slots.`;
+    const msg = `Hello Asopalav Greens team,\n\nI wish to arrange a venue visit.\n• Name: ${patronName || 'Prospective Host'}\n• Celebration: ${celebrationType}\n• Guests: ${guestCount}\n• Preferred Date: ${preferredDate}\n\nPlease let me know the available time slots.`;
     openWhatsApp(msg);
   };
 
@@ -241,10 +237,6 @@ export const ContactView: React.FC<ContactViewProps> = ({ onOpenInquiry }) => {
                   <span className="font-semibold text-[#2A1C16]">EMAIL:</span>
                   <a href="mailto:asopalavgreens03@gmail.com" className="hover:text-[#721B24] transition-colors lowercase">asopalavgreens03@gmail.com</a>
                 </div>
-                <div className="flex items-center gap-2">
-                  <Accessibility className="w-4 h-4 text-[#721B24] flex-none" />
-                  <span className="text-[#721B24] font-medium">WHEELCHAIR ACCESSIBLE PARKING & ENTRANCES</span>
-                </div>
               </div>
             </div>
 
@@ -253,7 +245,7 @@ export const ContactView: React.FC<ContactViewProps> = ({ onOpenInquiry }) => {
               <div className="gsap-fade-up text-xs font-mono text-[#5C3D2E] tracking-widest uppercase">
                 TRANSIT TIMELINES
               </div>
-              <div className="gsap-stagger grid grid-cols-3 gap-2 sm:gap-3 text-center">
+              <div className="gsap-stagger grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3 text-center">
                 <div className="p-2.5 sm:p-4 rounded-xl sm:rounded-2xl bg-white border border-[#C5A880]/30">
                   <div className="text-sm sm:text-xl font-serif font-bold text-[#721B24]">20 MIN</div>
                   <div className="text-[9px] sm:text-[10px] font-mono text-[#5C3D2E] uppercase mt-0.5 sm:mt-1">Alkapuri</div>
@@ -265,6 +257,10 @@ export const ContactView: React.FC<ContactViewProps> = ({ onOpenInquiry }) => {
                 <div className="p-2.5 sm:p-4 rounded-xl sm:rounded-2xl bg-white border border-[#C5A880]/30">
                   <div className="text-sm sm:text-xl font-serif font-bold text-[#721B24]">22 MIN</div>
                   <div className="text-[9px] sm:text-[10px] font-mono text-[#5C3D2E] uppercase mt-0.5 sm:mt-1">Vadodara Rly</div>
+                </div>
+                <div className="p-2.5 sm:p-4 rounded-xl sm:rounded-2xl bg-white border border-[#C5A880]/30">
+                  <div className="text-sm sm:text-xl font-serif font-bold text-[#721B24]">5-7 MIN</div>
+                  <div className="text-[9px] sm:text-[10px] font-mono text-[#5C3D2E] uppercase mt-0.5 sm:mt-1">Nilamber Circle</div>
                 </div>
               </div>
             </div>
@@ -367,32 +363,6 @@ export const ContactView: React.FC<ContactViewProps> = ({ onOpenInquiry }) => {
                   )}
                 </div>
 
-                {/* Preferred Venue Space */}
-                <div className="gsap-fade-up space-y-2">
-                  <label className="text-xs font-mono uppercase tracking-wider text-[#5C3D2E]">
-                    Preferred Space *
-                  </label>
-                  <select
-                    value={preferredVenue}
-                    onChange={(e) => {
-                      setPreferredVenue(e.target.value);
-                      if (errors.preferredVenue) {
-                        setErrors((prev) => ({ ...prev, preferredVenue: '' }));
-                      }
-                    }}
-                    className={`w-full p-3 rounded-xl border bg-white text-xs font-sans text-[#2A1C16] focus:outline-none focus:ring-1 focus:ring-[#721B24] ${
-                      errors.preferredVenue ? 'border-red-500' : 'border-[#C5A880]/50'
-                    }`}
-                  >
-                    <option value="The Banquet (9,000 Sq. Ft.)">The Banquet (9,000 Sq. Ft. • 750 Seating)</option>
-                    <option value="The Lawn (30,000 Sq. Ft.)">The Lawn (Party Plot 30,000 Sq. Ft. • 1,200 Seating)</option>
-                    <option value="Combined Venue (Both Spaces)">Combined Venue Booking (Banquet & Lawn)</option>
-                  </select>
-                  {errors.preferredVenue && (
-                    <p className="text-xs text-red-600 font-sans mt-1">{errors.preferredVenue}</p>
-                  )}
-                </div>
-
                 {/* Guest Count Slider */}
                 <div className="gsap-fade-up space-y-3 bg-white p-4 rounded-2xl border border-[#C5A880]/30">
                   <div className="flex items-center justify-between text-xs font-mono">
@@ -457,9 +427,9 @@ export const ContactView: React.FC<ContactViewProps> = ({ onOpenInquiry }) => {
                         errors.timeSlot ? 'border-red-500' : 'border-[#C5A880]/50'
                       }`}
                     >
-                      <option value="Evening Celebration (05:00 PM – Midnight)">Evening Celebration (05:00 PM – Midnight)</option>
-                      <option value="Morning / Afternoon Ceremony (10:00 AM – 04:00 PM)">Morning / Afternoon Ceremony (10:00 AM – 04:00 PM)</option>
-                      <option value="Full Day Event (10:00 AM to Midnight)">Full Day Event (10:00 AM to Midnight)</option>
+                      <option value="Evening Celebration (04:00 PM – 11:30 PM)">Evening Celebration (04:00 PM – 11:30 PM)</option>
+                      <option value="Morning / Afternoon Ceremony (Till 03:00 PM)">Morning / Afternoon Ceremony (10 AM – 03:00 PM)</option>
+                      <option value="Full Day Event (10:00 AM to 11:30 PM)">Full Day Event (10:00 AM to 11:30 PM)</option>
                     </select>
                     {errors.timeSlot && (
                       <p className="text-xs text-red-600 font-sans mt-1">{errors.timeSlot}</p>
