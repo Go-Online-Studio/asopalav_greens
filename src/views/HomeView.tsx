@@ -535,17 +535,17 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onOpenInquiry })
                   loading="lazy"
                   className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#2A1C16]/90 via-[#2A1C16]/25 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#140B08]/95 via-[#1C110D]/75 via-55% to-transparent" />
 
                 <div className="absolute top-3 right-3 sm:top-4 sm:right-4 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#FAF7F2]/90 backdrop-blur-md border border-[#C5A880]/50 flex items-center justify-center text-[#721B24] group-hover:bg-[#721B24] group-hover:text-[#FAF7F2] transition-colors duration-300 shadow-md">
                   <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                 </div>
 
-                <div className="absolute bottom-3 left-3 right-3 sm:bottom-5 sm:left-5 sm:right-5 space-y-0.5 sm:space-y-1">
-                  <div className="text-[9px] sm:text-[10px] font-mono text-[#D4AF37] uppercase tracking-widest truncate">
+                <div className="absolute bottom-3 left-3 right-3 sm:bottom-5 sm:left-5 sm:right-5 space-y-0.5 sm:space-y-1 drop-shadow-[0_2px_4px_rgba(0,0,0,0.85)]">
+                  <div className="text-[9px] sm:text-[10px] font-mono text-[#F5DFA0] uppercase tracking-widest truncate font-medium">
                     {cat.subtitle}
                   </div>
-                  <h3 className="text-base sm:text-xl xl:text-2xl font-serif font-normal text-[#FAF7F2] leading-snug">
+                  <h3 className="text-base sm:text-xl xl:text-2xl font-serif font-medium text-[#FAF7F2] leading-snug">
                     {cat.label}
                   </h3>
                 </div>

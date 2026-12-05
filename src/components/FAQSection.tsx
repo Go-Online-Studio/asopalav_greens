@@ -2,7 +2,7 @@ import React, { useState, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
-import { ChevronDown, HelpCircle, Phone, MapPin, Sparkles, Accessibility } from 'lucide-react';
+import { ChevronDown, HelpCircle, Phone, MapPin, Sparkles } from 'lucide-react';
 import { WordReveal } from '../utils/animations';
 
 if (typeof window !== 'undefined') {
@@ -121,12 +121,8 @@ export const FAQSection: React.FC<FAQSectionProps> = ({ onOpenInquiry, className
             Essential information regarding bookings, guest capacities, accessibility, and celebration arrangements at Asopalav Greens.
           </p>
 
-          {/* Accessibility badge */}
+          {/* Highlights badge */}
           <div className="pt-2 flex flex-wrap items-center justify-center gap-2.5 sm:gap-4 text-[10px] sm:text-xs xl:text-sm font-mono text-[#5C3D2E]">
-            <span className="inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full bg-white border border-[#C5A880]/30 shadow-xs text-center">
-              <Accessibility className="w-3.5 h-3.5 xl:w-4 xl:h-4 text-[#721B24] flex-none" />
-              <span>Wheelchair Accessible Parking &amp; Entrances</span>
-            </span>
             <span className="inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full bg-white border border-[#C5A880]/30 shadow-xs text-center">
               <Sparkles className="w-3.5 h-3.5 xl:w-4 xl:h-4 text-[#D4AF37] flex-none" />
               <span>Open Air &amp; Pre-Decorated Banquet Halls</span>
