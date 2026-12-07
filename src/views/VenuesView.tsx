@@ -132,8 +132,9 @@ export const VenuesView: React.FC<VenuesViewProps> = ({
 
               <h1 className="masthead-element text-4xl sm:text-6xl lg:text-7xl xl:text-8xl 2xl:text-9xl font-serif text-[#2A1C16] font-light leading-[1.03] tracking-tight">
                 THE SPACES
-                <span className="block italic font-normal text-[#5C3D2E] text-3xl sm:text-5xl lg:text-6xl xl:text-7xl 2xl:text-8xl mt-1">
-                  &amp; Event Venues
+                <span className="block text-[#5C3D2E] text-3xl sm:text-5xl lg:text-6xl xl:text-7xl 2xl:text-8xl mt-1">
+                  <span className="not-italic font-light">&amp;</span>{' '}
+                  <span className="italic font-normal">Event Venues</span>
                 </span>
               </h1>
 
@@ -269,11 +270,11 @@ export const VenuesView: React.FC<VenuesViewProps> = ({
                           </div>
                           <div className="flex items-center gap-3">
                             <span className="w-2.5 h-2.5 rounded-full bg-[#721B24] flex-none" />
-                            <span>Banquet seating :- <strong className="font-semibold">750 spacious seating capacity</strong></span>
+                            <span>Banquet seating: <strong className="font-semibold">750 spacious seating capacity</strong></span>
                           </div>
                           <div className="flex items-center gap-3">
                             <span className="w-2.5 h-2.5 rounded-full bg-[#721B24] flex-none" />
-                            <span>Rooms :- <strong className="font-semibold">10 luxury room</strong></span>
+                            <span>Rooms: <strong className="font-semibold">10 luxury rooms</strong></span>
                           </div>
                           <div className="flex items-center gap-3">
                             <span className="w-2.5 h-2.5 rounded-full bg-[#721B24] flex-none" />
@@ -288,15 +289,15 @@ export const VenuesView: React.FC<VenuesViewProps> = ({
                         <>
                           <div className="flex items-center gap-3">
                             <span className="w-2.5 h-2.5 rounded-full bg-[#721B24] flex-none" />
-                            <span>Party plot :- <strong className="font-semibold">30,000 sq. ft</strong></span>
+                            <span>Party plot: <strong className="font-semibold">30,000 sq. ft</strong></span>
                           </div>
                           <div className="flex items-center gap-3">
                             <span className="w-2.5 h-2.5 rounded-full bg-[#721B24] flex-none" />
-                            <span>Lawn seating :- <strong className="font-semibold">1,200 capacity</strong></span>
+                            <span>Lawn seating: <strong className="font-semibold">1,200 capacity</strong></span>
                           </div>
                           <div className="flex items-center gap-3">
                             <span className="w-2.5 h-2.5 rounded-full bg-[#721B24] flex-none" />
-                            <span>Rooms :- <strong className="font-semibold">10 luxury room</strong></span>
+                            <span>Rooms: <strong className="font-semibold">10 luxury rooms</strong></span>
                           </div>
                           <div className="flex items-center gap-3">
                             <span className="w-2.5 h-2.5 rounded-full bg-[#721B24] flex-none" />

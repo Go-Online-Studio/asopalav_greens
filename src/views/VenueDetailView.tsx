@@ -229,14 +229,14 @@ export const VenueDetailView: React.FC<VenueDetailViewProps> = ({
                       <div className="flex items-start gap-3 pb-3 border-b border-[#C5A880]/20">
                         <CheckCircle2 className="w-4 h-4 xl:w-5 xl:h-5 text-[#721B24] mt-0.5 flex-none" />
                         <div>
-                          <div className="font-semibold text-[#2A1C16]">Banquet seating :- 750 spacious seating capacity</div>
+                          <div className="font-semibold text-[#2A1C16]">Banquet seating: 750 spacious seating capacity</div>
                           <div className="text-xs xl:text-sm text-[#5C3D2E]">Generously spaced banquet dining and lounge arrangements</div>
                         </div>
                       </div>
                       <div className="flex items-start gap-3 pb-3 border-b border-[#C5A880]/20">
                         <CheckCircle2 className="w-4 h-4 xl:w-5 xl:h-5 text-[#721B24] mt-0.5 flex-none" />
                         <div>
-                          <div className="font-semibold text-[#2A1C16]">Rooms :- 10 luxury room</div>
+                          <div className="font-semibold text-[#2A1C16]">Rooms: 10 luxury rooms</div>
                           <div className="text-xs xl:text-sm text-[#5C3D2E]">Air-conditioned luxury en-suite accommodations</div>
                         </div>
                       </div>
@@ -260,21 +260,21 @@ export const VenueDetailView: React.FC<VenueDetailViewProps> = ({
                       <div className="flex items-start gap-3 pb-3 border-b border-[#C5A880]/20">
                         <CheckCircle2 className="w-4 h-4 xl:w-5 xl:h-5 text-[#721B24] mt-0.5 flex-none" />
                         <div>
-                          <div className="font-semibold text-[#2A1C16]">Party plot :- 30,000 sq. ft</div>
+                          <div className="font-semibold text-[#2A1C16]">Party plot: 30,000 sq. ft</div>
                           <div className="text-xs xl:text-sm text-[#5C3D2E]">Lush landscaped open-air celebration grounds</div>
                         </div>
                       </div>
                       <div className="flex items-start gap-3 pb-3 border-b border-[#C5A880]/20">
                         <CheckCircle2 className="w-4 h-4 xl:w-5 xl:h-5 text-[#721B24] mt-0.5 flex-none" />
                         <div>
-                          <div className="font-semibold text-[#2A1C16]">Lawn seating :- 1,200 capacity</div>
+                          <div className="font-semibold text-[#2A1C16]">Lawn seating: 1,200 capacity</div>
                           <div className="text-xs xl:text-sm text-[#5C3D2E]">Open-sky seating and mandap sightlines</div>
                         </div>
                       </div>
                       <div className="flex items-start gap-3 pb-3 border-b border-[#C5A880]/20">
                         <CheckCircle2 className="w-4 h-4 xl:w-5 xl:h-5 text-[#721B24] mt-0.5 flex-none" />
                         <div>
-                          <div className="font-semibold text-[#2A1C16]">Rooms :- 10 luxury room</div>
+                          <div className="font-semibold text-[#2A1C16]">Rooms: 10 luxury rooms</div>
                           <div className="text-xs xl:text-sm text-[#5C3D2E]">Air-conditioned luxury en-suite accommodations</div>
                         </div>
                       </div>

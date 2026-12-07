@@ -124,15 +124,15 @@ export const PinnedSpaces: React.FC<PinnedSpacesProps> = ({
                         <div className="flex items-center gap-3 text-sm sm:text-base xl:text-lg text-[#FAF7F2]/90 font-sans">
                           <span className="w-2.5 h-2.5 rounded-full bg-[#D4AF37] flex-none" />
                           <span className="font-semibold text-[#D4AF37]">9,000 sq.ft</span>
-                          <span className="text-[#F3EDE2]/60">• Piller less indoor hall</span>
+                          <span className="text-[#F3EDE2]/60">• Pillar-less indoor hall</span>
                         </div>
                         <div className="flex items-center gap-3 text-sm sm:text-base xl:text-lg text-[#FAF7F2]/90 font-sans">
                           <span className="w-2.5 h-2.5 rounded-full bg-[#D4AF37] flex-none" />
-                          <span>Banquet seating :- <strong className="text-[#FAF7F2] font-semibold">750 spacious seating capacity</strong></span>
+                          <span>Banquet seating: <strong className="text-[#FAF7F2] font-semibold">750 spacious seating capacity</strong></span>
                         </div>
                         <div className="flex items-center gap-3 text-sm sm:text-base xl:text-lg text-[#FAF7F2]/90 font-sans">
                           <span className="w-2.5 h-2.5 rounded-full bg-[#D4AF37] flex-none" />
-                          <span>Rooms :- <strong className="text-[#FAF7F2] font-semibold">10 luxury room</strong></span>
+                          <span>Rooms: <strong className="text-[#FAF7F2] font-semibold">10 luxury rooms</strong></span>
                         </div>
                         <div className="flex items-center gap-3 text-sm sm:text-base xl:text-lg text-[#FAF7F2]/90 font-sans">
                           <span className="w-2.5 h-2.5 rounded-full bg-[#D4AF37] flex-none" />
@@ -151,15 +151,15 @@ export const PinnedSpaces: React.FC<PinnedSpacesProps> = ({
                       <>
                         <div className="flex items-center gap-3 text-sm sm:text-base xl:text-lg text-[#FAF7F2]/90 font-sans">
                           <span className="w-2.5 h-2.5 rounded-full bg-[#D4AF37] flex-none" />
-                          <span className="font-semibold text-[#D4AF37]">Party plot :- 30,000 sq. ft</span>
+                          <span className="font-semibold text-[#D4AF37]">Party plot: 30,000 sq. ft</span>
                         </div>
                         <div className="flex items-center gap-3 text-sm sm:text-base xl:text-lg text-[#FAF7F2]/90 font-sans">
                           <span className="w-2.5 h-2.5 rounded-full bg-[#D4AF37] flex-none" />
-                          <span>Lawn seating :- <strong className="text-[#FAF7F2] font-semibold">1,200 capacity</strong></span>
+                          <span>Lawn seating: <strong className="text-[#FAF7F2] font-semibold">1,200 capacity</strong></span>
                         </div>
                         <div className="flex items-center gap-3 text-sm sm:text-base xl:text-lg text-[#FAF7F2]/90 font-sans">
                           <span className="w-2.5 h-2.5 rounded-full bg-[#D4AF37] flex-none" />
-                          <span>Rooms :- <strong className="text-[#FAF7F2] font-semibold">10 luxury room</strong></span>
+                          <span>Rooms: <strong className="text-[#FAF7F2] font-semibold">10 luxury rooms</strong></span>
                         </div>
                         <div className="flex items-center gap-3 text-sm sm:text-base xl:text-lg text-[#FAF7F2]/90 font-sans">
                           <span className="w-2.5 h-2.5 rounded-full bg-[#D4AF37] flex-none" />

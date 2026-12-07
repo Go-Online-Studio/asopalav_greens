@@ -290,7 +290,7 @@ export const HeroParallax: React.FC<HeroParallaxProps> = ({
         {/* Top Monogram and Location Badges */}
         <div className="absolute top-5 left-5 hidden sm:flex items-center gap-2 text-[#C5A880]/90 tracking-widest text-[10px] uppercase font-mono z-20 bg-[#1A110D]/40 backdrop-blur-md px-3 py-1.5 rounded-full border border-[#C5A880]/30 shadow-md">
           <span className="w-1.5 h-1.5 rounded-full bg-[#C5A880]" />
-          ESTATE NO. 01 — SEVASI ROAD
+          ESTATE NO. 01 — SEVASI - CANAL ROAD
         </div>
         <div className="absolute top-5 right-5 hidden sm:flex items-center gap-2 text-[#FAF7F2]/80 tracking-widest text-[10px] uppercase font-mono z-20 bg-[#1A110D]/40 backdrop-blur-md px-3 py-1.5 rounded-full border border-[#C5A880]/30 shadow-md">
           <MapPin className="w-3 h-3 text-[#C5A880]" />

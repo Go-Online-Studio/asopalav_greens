@@ -197,7 +197,7 @@ export const ContactView: React.FC<ContactViewProps> = ({ onOpenInquiry }) => {
                   <WordReveal text="Convenient Sevasi Location" />
                 </h2>
                 <p className="gsap-fade-up text-sm text-[#5C3D2E] font-sans font-light leading-relaxed">
-                  Located along Sevasi-Bhimpura Main Road in Vadodara, offering a peaceful green setting that is easily accessible for your guests, baraat processions, and event vehicles.
+                  Located along Sevasi - Canal Road in Vadodara, offering a peaceful green setting that is easily accessible for your guests, baraat processions, and event vehicles.
                 </p>
               </div>
 
@@ -208,8 +208,8 @@ export const ContactView: React.FC<ContactViewProps> = ({ onOpenInquiry }) => {
                 <div className="space-y-1">
                   <div className="text-base font-serif text-[#2A1C16] font-medium leading-snug">
                     <a href="https://maps.app.goo.gl/7GF5DqUVsYPV5fwn7" target="_blank" rel="noopener noreferrer" className="text-[#2A1C16] hover:text-[#721B24] transition-colors">Asopalav Greens Banquet & Party Plot <br />
-                    Sevasi - Canal Rd, opp. Athletes Arena, near Jalsa Apartment, <br />
-                    Sevasi, Vadodara, Gujarat 391101, India.</a>
+                    Sevasi - Canal Road, opp. Athletes Arena, near Jalsa Apartment, <br />
+                    Vadodara, Gujarat 391101</a>
                   </div>
                 </div>
               </div>

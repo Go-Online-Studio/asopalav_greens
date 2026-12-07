@@ -25,7 +25,7 @@ export const FAQS: FAQItem[] = [
   {
     question: 'What amenities and facilities are available at Asopalav Greens?',
     answer:
-      'Asopalav Greens provides comprehensive amenities for weddings and celebrations, Entrances, and Exits, 10 luxury air-conditioned en-suite rooms for Family preparation and 100% DG power backup, Valet Parking, dedicated catering and cooking areas.',
+      'Asopalav Greens provides comprehensive amenities for weddings and celebrations, entrances, and exits, 10 luxury air-conditioned en-suite rooms for family preparation and 100% DG power backup, Valet Parking, dedicated catering and cooking areas.',
     category: 'Amenities',
   },
   {
@@ -51,7 +51,7 @@ export const FAQS: FAQItem[] = [
   {
     question: 'How can I contact Asopalav Greens Banquet & Party Plot in Vadodara?',
     answer:
-      'You can reach our team via telephone at +91 81550 89958 / +91 98985 63788 or WhatsApp, or visit us in person at Sevasi - Canal Rd, opp. Athletes Arena, near Jalsa Apartment, Sevasi canal road, Vadodara, Gujarat 391101 (Google Plus Code: 845F+J3 Vadodara).',
+      'You can reach our team via telephone at +91 81550 89958 / +91 98985 63788 or WhatsApp, or visit us in person at Sevasi - Canal Road, opp. Athletes Arena, near Jalsa Apartment, Vadodara, Gujarat 391101 (Google Plus Code: 845F+J3 Vadodara).',
     category: 'Contact',
   },
 ];
@@ -188,7 +188,7 @@ export const FAQSection: React.FC<FAQSectionProps> = ({ onOpenInquiry, className
             Speak directly with our event and booking team
           </div>
           <div className="text-xs xl:text-sm font-mono text-[#FAF7F2]/70">
-          <a className="text-[#FAF7F2]/70 hover:text-[#ffffff] transition-all duration-300" target="_blank" rel="noopener noreferrer" href="https://maps.app.goo.gl/7GF5DqUVsYPV5fwn7">Sevasi - Canal Rd, opp. Athletes Arena, Vadodara</a> • Daily 9:30 AM – 7:00 PM
+          <a className="text-[#FAF7F2]/70 hover:text-[#ffffff] transition-all duration-300" target="_blank" rel="noopener noreferrer" href="https://maps.app.goo.gl/7GF5DqUVsYPV5fwn7">Sevasi - Canal Road, opp. Athletes Arena, near Jalsa Apartment, Vadodara, Gujarat 391101</a> • Daily 9:30 AM – 7:00 PM
           </div>
         </div>
 

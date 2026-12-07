@@ -598,7 +598,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onOpenInquiry })
               </div>
 
               <div className="gsap-fade-up pt-6 text-xs xl:text-sm font-mono text-[#D4AF37]/80">
-                Sevasi - Canal Rd, opp. Athletes Arena, near Jalsa Apartment, Vadodara • Booking Desk: <a href="tel:+918155089958" className="hover:underline text-[#FAF7F2]">+91&nbsp;81550&nbsp;89958</a>&nbsp;/&nbsp;<a href="tel:+919898563788" className="hover:underline text-[#FAF7F2]">+91&nbsp;98985&nbsp;63788</a>
+                Sevasi - Canal Road, opp. Athletes Arena, near Jalsa Apartment, Vadodara, Gujarat 391101 • Booking Desk: <a href="tel:+918155089958" className="hover:underline text-[#FAF7F2]">+91&nbsp;81550&nbsp;89958</a>&nbsp;/&nbsp;<a href="tel:+919898563788" className="hover:underline text-[#FAF7F2]">+91&nbsp;98985&nbsp;63788</a>
               </div>
             </div>
           </div>
