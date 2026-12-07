@@ -3,6 +3,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 import { VENUES } from '../data/estateData';
+import { WordReveal } from '../utils/animations';
 import { ArrowUpRight, Sparkles, Calendar, Check, Car, BedDouble, Users, Maximize2 } from 'lucide-react';
 
 if (typeof window !== 'undefined') {
@@ -56,14 +57,15 @@ export const PinnedSpaces: React.FC<PinnedSpacesProps> = ({
       <div className="max-w-7xl xl:max-w-[1440px] 2xl:max-w-[1680px] mx-auto px-4 sm:px-8 xl:px-12 mb-10 sm:mb-14">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 sm:gap-6 pb-6 border-b border-[#C5A880]/30">
           <div className="space-y-2">
-            <div className="flex items-center gap-2 text-xs xl:text-sm font-mono text-[#5C3D2E] tracking-[0.25em] uppercase whitespace-nowrap">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#721B24]" />
-              LUXURY WEDDING VENUES
+            <div className="gsap-fade-up flex items-center gap-2 text-xs xl:text-sm font-mono text-[#5C3D2E] tracking-[0.18em] sm:tracking-[0.25em] uppercase">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#721B24] shrink-0" />
+              <span>LUXURY WEDDING VENUES</span>
             </div>
             <h2 className="text-3xl sm:text-5xl xl:text-6xl 2xl:text-7xl font-serif text-[#2A1C16] font-light leading-tight">
-              OUR TWO <span className="italic font-normal">SPACES</span>
+              <WordReveal text="OUR TWO" />{' '}
+              <span className="italic font-normal"><WordReveal text="SPACES" /></span>
             </h2>
-            <p className="text-xs sm:text-sm xl:text-base text-[#5C3D2E] font-sans font-light">
+            <p className="gsap-fade-up text-xs sm:text-sm xl:text-base text-[#5C3D2E] font-sans font-light">
               Vadodara’s signature indoor banquet hall and open-air party plot.
             </p>
           </div>
@@ -121,10 +123,12 @@ export const PinnedSpaces: React.FC<PinnedSpacesProps> = ({
                   <div className="space-y-3 xl:space-y-4 pt-1">
                     {isBanquet ? (
                       <>
-                        <div className="flex items-center gap-3 text-sm sm:text-base xl:text-lg text-[#FAF7F2]/90 font-sans">
-                          <span className="w-2.5 h-2.5 rounded-full bg-[#D4AF37] flex-none" />
-                          <span className="font-semibold text-[#D4AF37]">9,000 sq.ft</span>
-                          <span className="text-[#F3EDE2]/60">• Pillar-less indoor hall</span>
+                        <div className="flex items-start gap-3 text-sm sm:text-base xl:text-lg text-[#FAF7F2]/90 font-sans">
+                          <span className="w-2.5 h-2.5 rounded-full bg-[#D4AF37] flex-none mt-2" />
+                          <div className="flex flex-wrap items-baseline gap-x-2">
+                            <span className="font-semibold text-[#D4AF37]">9,000 sq.ft</span>
+                            <span className="text-[#F3EDE2]/60">• Pillar-less indoor hall</span>
+                          </div>
                         </div>
                         <div className="flex items-center gap-3 text-sm sm:text-base xl:text-lg text-[#FAF7F2]/90 font-sans">
                           <span className="w-2.5 h-2.5 rounded-full bg-[#D4AF37] flex-none" />

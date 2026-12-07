@@ -169,7 +169,7 @@ export const FAQSection: React.FC<FAQSectionProps> = ({ onOpenInquiry, className
               </button>
 
               {isOpen && (
-                <div className="px-6 pb-6 xl:px-8 xl:pb-8 pt-0 text-sm sm:text-base xl:text-lg text-[#5C3D2E] font-sans font-light leading-relaxed border-t border-[#C5A880]/20 mt-2 pt-4 xl:pt-5">
+                <div className="px-4 sm:px-6 pb-5 sm:pb-6 xl:px-8 xl:pb-8 text-sm sm:text-base xl:text-lg text-[#5C3D2E] font-sans font-light leading-relaxed border-t border-[#C5A880]/20 mt-2 pt-4 xl:pt-5">
                   <p>{faq.answer}</p>
                 </div>
               )}
@@ -179,7 +179,7 @@ export const FAQSection: React.FC<FAQSectionProps> = ({ onOpenInquiry, className
       </div>
 
       {/* Bottom Contact Help Strip */}
-      <div className="mt-12 xl:mt-16 p-6 sm:p-8 xl:p-10 rounded-3xl xl:rounded-[36px] bg-[#2A1C16] text-[#FAF7F2] border border-[#C5A880]/40 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-xl">
+      <div className="gsap-scale-in mt-12 xl:mt-16 p-5 sm:p-8 xl:p-10 rounded-3xl xl:rounded-[36px] bg-[#2A1C16] text-[#FAF7F2] border border-[#C5A880]/40 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-xl">
         <div className="space-y-1.5 text-center sm:text-left">
           <div className="text-xs xl:text-sm font-mono text-[#D4AF37] tracking-widest uppercase">
             HAVE ADDITIONAL QUESTIONS?

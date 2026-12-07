@@ -3,6 +3,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 import { VENUES, Venue } from '../data/estateData';
+import { WordReveal } from '../utils/animations';
 import {
   ArrowLeft,
   ArrowRight,
@@ -48,6 +49,28 @@ export const VenueDetailView: React.FC<VenueDetailViewProps> = ({
 
   useGSAP(
     () => {
+      // ── Word Reveal animations ──
+      const wordReveals = gsap.utils.toArray<HTMLElement>('.word-reveal');
+      wordReveals.forEach((el) => {
+        const inners = el.querySelectorAll('.word-reveal-inner');
+        if (!inners.length) return;
+        gsap.fromTo(
+          inners,
+          { y: '100%' },
+          {
+            y: '0%',
+            duration: 1,
+            ease: 'power4.out',
+            stagger: 0.06,
+            scrollTrigger: {
+              trigger: el,
+              start: 'top 92%',
+              toggleActions: 'play none none none',
+            },
+          }
+        );
+      });
+
       // ── Hero Image & Title Animations ──
       gsap.fromTo(
         '.detail-hero-img',
@@ -72,7 +95,7 @@ export const VenueDetailView: React.FC<VenueDetailViewProps> = ({
       );
 
       // ── Magazine Spread Scroll Animations ──
-      const fadeUpElements = gsap.utils.toArray<HTMLElement>('.detail-fade-up');
+      const fadeUpElements = gsap.utils.toArray<HTMLElement>('.detail-fade-up, .gsap-fade-up');
       fadeUpElements.forEach((el) => {
         gsap.fromTo(
           el,
@@ -84,7 +107,48 @@ export const VenueDetailView: React.FC<VenueDetailViewProps> = ({
             ease: 'power3.out',
             scrollTrigger: {
               trigger: el,
-              start: 'top 85%',
+              start: 'top 88%',
+              toggleActions: 'play none none none',
+            },
+          }
+        );
+      });
+
+      // ── Scale-in cards ──
+      gsap.utils.toArray<HTMLElement>('.gsap-scale-in').forEach((el, i) => {
+        gsap.fromTo(
+          el,
+          { y: 40, opacity: 0, scale: 0.96 },
+          {
+            y: 0,
+            opacity: 1,
+            scale: 1,
+            duration: 0.85,
+            delay: i * 0.08,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: el,
+              start: 'top 90%',
+              toggleActions: 'play none none none',
+            },
+          }
+        );
+      });
+
+      // ── Stagger grids ──
+      gsap.utils.toArray<HTMLElement>('.gsap-stagger').forEach((group) => {
+        gsap.fromTo(
+          group.children,
+          { y: 26, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.75,
+            stagger: 0.1,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: group,
+              start: 'top 88%',
               toggleActions: 'play none none none',
             },
           }
@@ -113,25 +177,25 @@ export const VenueDetailView: React.FC<VenueDetailViewProps> = ({
         }
       });
     },
-    { scope: containerRef, dependencies: [venue.slug] }
+    { scope: containerRef, dependencies: [venue.slug], revertOnUpdate: true }
   );
 
   return (
-    <div ref={containerRef} className="w-full bg-[#FAF7F2] text-[#2A1C16] min-h-screen">
+    <div ref={containerRef} className="w-full bg-[#FAF7F2] text-[#2A1C16] min-h-screen overflow-x-clip">
       {/* ── 1. Top Editorial Navigation Bar ── */}
-      <div className="max-w-7xl xl:max-w-[1440px] 2xl:max-w-[1680px] mx-auto px-4 sm:px-8 xl:px-12 pt-8 pb-4 flex items-center justify-between text-xs xl:text-sm font-mono uppercase tracking-widest text-[#5C3D2E] border-b border-[#C5A880]/20">
+      <div className="max-w-7xl xl:max-w-[1440px] 2xl:max-w-[1680px] mx-auto px-4 sm:px-8 xl:px-12 pt-6 sm:pt-8 pb-4 flex flex-wrap items-center justify-between gap-2 text-[10px] sm:text-xs xl:text-sm font-mono uppercase tracking-wider sm:tracking-widest text-[#5C3D2E] border-b border-[#C5A880]/20">
         <button
           onClick={() => onNavigate('/venues')}
-          className="inline-flex items-center gap-2 hover:text-[#721B24] transition-colors cursor-pointer group"
+          className="inline-flex items-center gap-1.5 sm:gap-2 hover:text-[#721B24] transition-colors cursor-pointer group"
         >
-          <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1" />
+          <ArrowLeft className="w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform group-hover:-translate-x-1" />
           <span>Return to Spaces</span>
         </button>
 
-        <div className="flex items-center gap-3 text-[#5C3D2E]">
+        <div className="flex items-center gap-2 sm:gap-3 text-[#5C3D2E]">
           <span className="text-[#721B24] font-semibold">SPACE 0{venueIndex + 1} / 02</span>
-          <span className="text-[#C5A880]">•</span>
-          <span>VADODARA, GUJARAT</span>
+          <span className="hidden sm:inline text-[#C5A880]">•</span>
+          <span className="hidden sm:inline">VADODARA, GUJARAT</span>
         </div>
 
         <button
@@ -171,8 +235,8 @@ export const VenueDetailView: React.FC<VenueDetailViewProps> = ({
                 {isBanquet ? 'GRAND INDOOR BANQUET' : 'LANDSCAPED OPEN-AIR PARTY PLOT'}
               </div>
 
-              <h1 className="hero-stagger-text text-3xl sm:text-6xl lg:text-7xl xl:text-8xl 2xl:text-9xl font-serif font-light leading-[1.03] tracking-tight">
-                {venue.name}
+              <h1 className="text-3xl sm:text-6xl lg:text-7xl xl:text-8xl 2xl:text-9xl font-serif font-light leading-[1.03] tracking-tight">
+                <WordReveal text={venue.name} />
               </h1>
 
               <div className="hero-stagger-text inline-flex flex-wrap items-center gap-2 py-1 px-3 sm:py-1.5 sm:px-4 xl:px-5 xl:py-2 rounded-full bg-[#FAF7F2]/10 backdrop-blur-md border border-[#C5A880]/30 text-[10px] sm:text-xs xl:text-sm font-mono tracking-wider sm:tracking-widest text-[#D4AF37] uppercase">
@@ -205,7 +269,7 @@ export const VenueDetailView: React.FC<VenueDetailViewProps> = ({
                   ESSENTIAL PARAMETERS
                 </span>
                 <h2 className="text-2xl sm:text-4xl xl:text-5xl font-serif text-[#2A1C16] font-light leading-snug">
-                  Space Specifications
+                  <WordReveal text="Space Specifications" />
                 </h2>
               </div>
 
@@ -311,7 +375,7 @@ export const VenueDetailView: React.FC<VenueDetailViewProps> = ({
                     AMENITIES &amp; PROVISIONS
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 xl:gap-6">
+                  <div className="gsap-stagger grid grid-cols-1 sm:grid-cols-2 gap-4 xl:gap-6">
                     {venue.hospitalityHighlights.map((item, idx) => (
                       <div
                         key={idx}
@@ -338,7 +402,7 @@ export const VenueDetailView: React.FC<VenueDetailViewProps> = ({
       <section className="w-full bg-[#FAF7F2] py-16 sm:py-24 xl:py-28 border-b border-[#C5A880]/30">
         <div className="px-4 sm:px-8 xl:px-12 max-w-7xl xl:max-w-[1440px] 2xl:max-w-[1680px] mx-auto space-y-16 xl:space-y-24">
           <div className="space-y-6 xl:space-y-8">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs xl:text-sm font-mono text-[#5C3D2E] uppercase tracking-widest border-b border-[#C5A880]/20 pb-3">
+            <div className="gsap-fade-up flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs xl:text-sm font-mono text-[#5C3D2E] uppercase tracking-widest border-b border-[#C5A880]/20 pb-3">
               <span>FIGURES 01 &amp; 02 — ARCHITECTURAL PERSPECTIVES</span>
               <span className="text-[#721B24]">VISUAL STUDY</span>
             </div>
@@ -377,14 +441,14 @@ export const VenueDetailView: React.FC<VenueDetailViewProps> = ({
           </div>
 
           {/* ── 5. Inquire Call-to-Action Card ── */}
-          <div className="detail-fade-up p-8 sm:p-12 xl:p-16 rounded-3xl xl:rounded-[36px] bg-[#2A1C16] text-[#FAF7F2] border border-[#C5A880]/40 flex flex-col md:flex-row items-center justify-between gap-8 shadow-2xl">
+          <div className="gsap-scale-in p-5 sm:p-12 xl:p-16 rounded-3xl xl:rounded-[36px] bg-[#2A1C16] text-[#FAF7F2] border border-[#C5A880]/40 flex flex-col md:flex-row items-center justify-between gap-6 sm:gap-8 shadow-2xl">
             <div className="space-y-3 xl:space-y-4 max-w-2xl xl:max-w-3xl text-center md:text-left">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#721B24] text-[#FAF7F2] text-[10px] xl:text-xs font-mono uppercase tracking-widest">
                 <Sparkles className="w-3.5 h-3.5 text-[#D4AF37]" />
                 DATE AVAILABILITY
               </div>
-              <h3 className="text-3xl sm:text-4xl xl:text-5xl font-serif font-light text-[#FAF7F2]">
-                Reserve {venue.name}
+              <h3 className="text-2xl sm:text-4xl xl:text-5xl font-serif font-light text-[#FAF7F2]">
+                <WordReveal text={`Reserve ${venue.name}`} />
               </h3>
               <p className="text-xs sm:text-sm xl:text-base 2xl:text-lg text-[#F3EDE2]/80 font-sans font-light leading-relaxed">
                 We host a limited number of weddings and events each season to ensure pristine grounds and dedicated hospitality for your family.
@@ -393,7 +457,7 @@ export const VenueDetailView: React.FC<VenueDetailViewProps> = ({
 
             <button
               onClick={() => onOpenInquiry(venue.name)}
-              className="shrink-0 px-8 py-4 xl:px-10 xl:py-4.5 rounded-full bg-[#721B24] hover:bg-[#58151C] text-[#FAF7F2] text-xs xl:text-sm uppercase tracking-widest font-semibold border border-[#C5A880]/40 transition-all cursor-pointer shadow-xl hover:scale-105"
+              className="w-full md:w-auto shrink-0 px-6 sm:px-8 py-3.5 sm:py-4 xl:px-10 xl:py-4.5 rounded-full bg-[#721B24] hover:bg-[#58151C] text-[#FAF7F2] text-xs xl:text-sm uppercase tracking-widest font-semibold border border-[#C5A880]/40 transition-all cursor-pointer shadow-xl hover:scale-105 text-center"
             >
               Check Auspicious Dates
             </button>

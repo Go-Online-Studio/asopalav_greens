@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SmoothScrollProvider } from './components/SmoothScroll';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
@@ -74,7 +75,10 @@ export default function App() {
     setCurrentPath(path);
     if (typeof window !== 'undefined') {
       window.history.pushState({}, '', path);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: 'auto' });
+      requestAnimationFrame(() => {
+        ScrollTrigger.refresh();
+      });
     }
   };
 

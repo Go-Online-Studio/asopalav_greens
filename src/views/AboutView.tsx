@@ -3,6 +3,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 import { Sparkles, Award, Users, Compass, Eye, ArrowRight, HeartHandshake } from 'lucide-react';
+import { WordReveal } from '../utils/animations';
 
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger);
@@ -18,22 +19,44 @@ export const AboutView: React.FC<AboutViewProps> = ({ onNavigate, onOpenInquiry 
 
   useGSAP(
     () => {
+      // ── Word Reveal animations ──
+      const wordReveals = gsap.utils.toArray<HTMLElement>('.word-reveal');
+      wordReveals.forEach((el) => {
+        const inners = el.querySelectorAll('.word-reveal-inner');
+        if (!inners.length) return;
+        gsap.fromTo(
+          inners,
+          { y: '100%' },
+          {
+            y: '0%',
+            duration: 1,
+            ease: 'power4.out',
+            stagger: 0.06,
+            scrollTrigger: {
+              trigger: el,
+              start: 'top 90%',
+              toggleActions: 'play none none none',
+            },
+          }
+        );
+      });
+
       gsap.fromTo(
         '.masthead-element',
         { y: 30, opacity: 0 },
         {
           y: 0,
           opacity: 1,
-          duration: 1,
+          duration: 0.9,
           stagger: 0.12,
           ease: 'power3.out',
         }
       );
 
-      gsap.utils.toArray<HTMLElement>('.about-fade-up').forEach((el) => {
+      gsap.utils.toArray<HTMLElement>('.about-fade-up, .gsap-fade-up').forEach((el) => {
         gsap.fromTo(
           el,
-          { y: 30, opacity: 0 },
+          { y: 35, opacity: 0 },
           {
             y: 0,
             opacity: 1,
@@ -41,7 +64,46 @@ export const AboutView: React.FC<AboutViewProps> = ({ onNavigate, onOpenInquiry 
             ease: 'power3.out',
             scrollTrigger: {
               trigger: el,
-              start: 'top 86%',
+              start: 'top 88%',
+              toggleActions: 'play none none none',
+            },
+          }
+        );
+      });
+
+      gsap.utils.toArray<HTMLElement>('.gsap-scale-in').forEach((el, i) => {
+        gsap.fromTo(
+          el,
+          { y: 40, opacity: 0, scale: 0.96 },
+          {
+            y: 0,
+            opacity: 1,
+            scale: 1,
+            duration: 0.85,
+            delay: i * 0.08,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: el,
+              start: 'top 90%',
+              toggleActions: 'play none none none',
+            },
+          }
+        );
+      });
+
+      gsap.utils.toArray<HTMLElement>('.gsap-stagger').forEach((group) => {
+        gsap.fromTo(
+          group.children,
+          { y: 28, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.75,
+            stagger: 0.12,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: group,
+              start: 'top 88%',
               toggleActions: 'play none none none',
             },
           }
@@ -52,7 +114,7 @@ export const AboutView: React.FC<AboutViewProps> = ({ onNavigate, onOpenInquiry 
   );
 
   return (
-    <div ref={containerRef} className="w-full bg-[#FAF7F2] text-[#2A1C16]">
+    <div ref={containerRef} className="w-full bg-[#FAF7F2] text-[#2A1C16] overflow-x-clip">
       {/* ── 1. Editorial Masthead ── */}
       <section className="w-full pt-10 pb-14 sm:pt-16 sm:pb-20 xl:pt-20 xl:pb-24 border-b border-[#C5A880]/30">
         <div className="px-4 sm:px-8 xl:px-12 max-w-7xl xl:max-w-[1440px] 2xl:max-w-[1680px] mx-auto">
@@ -62,9 +124,9 @@ export const AboutView: React.FC<AboutViewProps> = ({ onNavigate, onOpenInquiry 
               <span>OUR HERITAGE • ASOPALAV GREENS</span>
             </div>
 
-            <h1 className="masthead-element text-3xl sm:text-5xl xl:text-6xl 2xl:text-7xl font-serif font-light text-[#2A1C16] leading-[1.06] tracking-tight">
-              Four Decades of Trust,{' '}
-              <span className="italic font-normal text-[#721B24]">Crafted Celebrations</span>
+            <h1 className="text-3xl sm:text-5xl xl:text-6xl 2xl:text-7xl font-serif font-light text-[#2A1C16] leading-[1.06] tracking-tight">
+              <WordReveal text="Four Decades of Trust," />{' '}
+              <span className="italic font-normal text-[#721B24]"><WordReveal text="Crafted Celebrations" /></span>
             </h1>
 
             <p className="masthead-element text-sm sm:text-base xl:text-lg text-[#5C3D2E] font-sans font-light leading-relaxed max-w-2xl">
@@ -77,8 +139,8 @@ export const AboutView: React.FC<AboutViewProps> = ({ onNavigate, onOpenInquiry 
       {/* ── 2. Key Milestones Strip ── */}
       <section className="w-full bg-[#F3EDE2] py-10 sm:py-14 border-b border-[#C5A880]/30">
         <div className="px-4 sm:px-8 xl:px-12 max-w-7xl xl:max-w-[1440px] 2xl:max-w-[1680px] mx-auto">
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 xl:gap-8">
-            <div className="about-fade-up p-6 xl:p-8 rounded-2xl bg-[#FAF7F2] border border-[#C5A880]/40 shadow-sm flex items-start gap-4">
+          <div className="gsap-stagger grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 xl:gap-8">
+            <div className="p-5 sm:p-6 xl:p-8 rounded-2xl bg-[#FAF7F2] border border-[#C5A880]/40 shadow-sm flex items-start gap-4">
               <div className="w-11 h-11 rounded-full bg-[#721B24]/10 text-[#721B24] flex items-center justify-center flex-none">
                 <Award className="w-5 h-5" />
               </div>
@@ -92,7 +154,7 @@ export const AboutView: React.FC<AboutViewProps> = ({ onNavigate, onOpenInquiry 
               </div>
             </div>
 
-            <div className="about-fade-up p-6 xl:p-8 rounded-2xl bg-[#FAF7F2] border border-[#C5A880]/40 shadow-sm flex items-start gap-4">
+            <div className="p-5 sm:p-6 xl:p-8 rounded-2xl bg-[#FAF7F2] border border-[#C5A880]/40 shadow-sm flex items-start gap-4">
               <div className="w-11 h-11 rounded-full bg-[#721B24]/10 text-[#721B24] flex items-center justify-center flex-none">
                 <Users className="w-5 h-5" />
               </div>
@@ -106,7 +168,7 @@ export const AboutView: React.FC<AboutViewProps> = ({ onNavigate, onOpenInquiry 
               </div>
             </div>
 
-            <div className="about-fade-up p-6 xl:p-8 rounded-2xl bg-[#FAF7F2] border border-[#C5A880]/40 shadow-sm flex items-start gap-4">
+            <div className="p-5 sm:p-6 xl:p-8 rounded-2xl bg-[#FAF7F2] border border-[#C5A880]/40 shadow-sm flex items-start gap-4">
               <div className="w-11 h-11 rounded-full bg-[#721B24]/10 text-[#721B24] flex items-center justify-center flex-none">
                 <Sparkles className="w-5 h-5" />
               </div>
@@ -134,8 +196,8 @@ export const AboutView: React.FC<AboutViewProps> = ({ onNavigate, onOpenInquiry 
               </div>
 
               <h2 className="text-2xl sm:text-4xl xl:text-5xl font-serif font-light text-[#2A1C16] leading-tight">
-                A Vision Born of{' '}
-                <span className="italic font-normal text-[#721B24]">Late Shree Ashit N. Parikh</span>
+                <WordReveal text="A Vision Born of" />{' '}
+                <span className="italic font-normal text-[#721B24]"><WordReveal text="Late Shree Ashit N. Parikh" /></span>
               </h2>
 
               <div className="space-y-4 text-sm sm:text-base xl:text-lg text-[#5C3D2E] font-sans font-light leading-relaxed">
@@ -151,8 +213,8 @@ export const AboutView: React.FC<AboutViewProps> = ({ onNavigate, onOpenInquiry 
               </div>
             </div>
 
-            <div className="lg:col-span-6 about-fade-up">
-              <div className="p-8 sm:p-10 xl:p-12 rounded-3xl bg-[#2A1C16] text-[#FAF7F2] border border-[#C5A880]/40 shadow-xl space-y-6">
+            <div className="lg:col-span-6 gsap-scale-in">
+              <div className="p-5 sm:p-10 xl:p-12 rounded-3xl bg-[#2A1C16] text-[#FAF7F2] border border-[#C5A880]/40 shadow-xl space-y-6">
                 <div className="inline-flex items-center gap-2 text-xs font-mono text-[#D4AF37] tracking-[0.25em] uppercase">
                   <HeartHandshake className="w-4 h-4" />
                   <span>FROM ONE GENERATION TO THE NEXT</span>
@@ -190,13 +252,14 @@ export const AboutView: React.FC<AboutViewProps> = ({ onNavigate, onOpenInquiry 
               <span className="w-1.5 h-1.5 rounded-full bg-[#721B24]" />
               <span>PURPOSE &amp; DIRECTION</span>
             </div>
-            <h2 className="about-fade-up text-3xl sm:text-5xl xl:text-6xl font-serif font-light text-[#2A1C16]">
-              Mission &amp; <span className="italic font-normal text-[#721B24]">Vision</span>
+            <h2 className="text-3xl sm:text-5xl xl:text-6xl font-serif font-light text-[#2A1C16]">
+              <WordReveal text="Mission &" />{' '}
+              <span className="italic font-normal text-[#721B24]"><WordReveal text="Vision" /></span>
             </h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 xl:gap-10">
-            <div className="about-fade-up p-7 sm:p-9 xl:p-11 rounded-3xl bg-[#FAF7F2] border border-[#C5A880]/40 shadow-sm space-y-4">
+            <div className="gsap-scale-in p-5 sm:p-9 xl:p-11 rounded-3xl bg-[#FAF7F2] border border-[#C5A880]/40 shadow-sm space-y-4">
               <div className="w-12 h-12 rounded-full bg-[#721B24] text-[#FAF7F2] flex items-center justify-center">
                 <Compass className="w-5 h-5" />
               </div>
@@ -211,7 +274,7 @@ export const AboutView: React.FC<AboutViewProps> = ({ onNavigate, onOpenInquiry 
               </p>
             </div>
 
-            <div className="about-fade-up p-7 sm:p-9 xl:p-11 rounded-3xl bg-[#FAF7F2] border border-[#C5A880]/40 shadow-sm space-y-4">
+            <div className="gsap-scale-in p-5 sm:p-9 xl:p-11 rounded-3xl bg-[#FAF7F2] border border-[#C5A880]/40 shadow-sm space-y-4">
               <div className="w-12 h-12 rounded-full bg-[#2A1C16] text-[#D4AF37] flex items-center justify-center">
                 <Eye className="w-5 h-5" />
               </div>
@@ -232,14 +295,14 @@ export const AboutView: React.FC<AboutViewProps> = ({ onNavigate, onOpenInquiry 
       {/* ── 5. Premium Decor & Call to Action ── */}
       <section className="w-full py-16 sm:py-24 xl:py-28 bg-[#FAF7F2]">
         <div className="px-4 sm:px-8 xl:px-12 max-w-7xl xl:max-w-[1440px] 2xl:max-w-[1680px] mx-auto">
-          <div className="about-fade-up rounded-3xl bg-[#F3EDE2] border border-[#C5A880]/40 p-8 sm:p-12 xl:p-16 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8 shadow-sm">
+          <div className="gsap-scale-in rounded-3xl bg-[#F3EDE2] border border-[#C5A880]/40 p-5 sm:p-12 xl:p-16 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8 shadow-sm">
             <div className="max-w-2xl space-y-4">
               <div className="text-xs font-mono text-[#721B24] tracking-[0.25em] uppercase font-semibold">
                 PREMIUM DECOR SERVICE IN VADODARA
               </div>
               <h2 className="text-2xl sm:text-4xl xl:text-5xl font-serif font-light text-[#2A1C16] leading-tight">
-                Bespoke Themes, Floral Artistry &amp;{' '}
-                <span className="italic font-normal text-[#721B24]">Architectural Lighting</span>
+                <WordReveal text="Bespoke Themes, Floral Artistry &" />{' '}
+                <span className="italic font-normal text-[#721B24]"><WordReveal text="Architectural Lighting" /></span>
               </h2>
               <p className="text-sm sm:text-base text-[#5C3D2E] font-sans font-light leading-relaxed">
                 Beyond our signature venues, we bring decades of decor mastery to transform every mandap, sangeet stage, and reception promenade into a bespoke visual experience tailored to your celebration.

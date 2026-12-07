@@ -217,6 +217,27 @@ export const GalleryView: React.FC<GalleryViewProps> = ({
           }
         );
       });
+
+      const scaleIns = gsap.utils.toArray<HTMLElement>('.gsap-scale-in');
+      scaleIns.forEach((el, i) => {
+        gsap.fromTo(
+          el,
+          { y: 40, opacity: 0, scale: 0.96 },
+          {
+            y: 0,
+            opacity: 1,
+            scale: 1,
+            duration: 0.85,
+            delay: i * 0.08,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: el,
+              start: 'top 90%',
+              toggleActions: 'play none none none',
+            },
+          }
+        );
+      });
     },
     { scope: containerRef }
   );
@@ -327,37 +348,37 @@ export const GalleryView: React.FC<GalleryViewProps> = ({
       {/* Floating Action Banner — Natural Cream bg-[#FAF7F2] */}
       <section className="w-full bg-[#FAF7F2] py-14 sm:py-20 xl:py-24">
         <div className="px-4 sm:px-8 xl:px-12 max-w-7xl xl:max-w-[1440px] 2xl:max-w-[1680px] mx-auto">
-          <div className="p-8 sm:p-12 xl:p-16 rounded-3xl xl:rounded-[36px] bg-[#721B24] text-[#FAF7F2] border border-[#C5A880]/50 shadow-2xl flex flex-col md:flex-row items-center justify-between gap-6 xl:gap-8 text-center md:text-left">
+          <div className="gsap-scale-in p-5 sm:p-12 xl:p-16 rounded-3xl xl:rounded-[36px] bg-[#721B24] text-[#FAF7F2] border border-[#C5A880]/50 shadow-2xl flex flex-col md:flex-row items-center justify-between gap-6 xl:gap-8 text-center md:text-left">
             <div className="space-y-2 xl:space-y-3 max-w-2xl xl:max-w-3xl">
-              <div className="inline-flex items-center gap-2 text-xs xl:text-sm font-mono text-[#D4AF37] tracking-widest uppercase">
+              <div className="gsap-fade-up inline-flex items-center gap-2 text-xs xl:text-sm font-mono text-[#D4AF37] tracking-widest uppercase">
                 <Sparkles className="w-3.5 h-3.5" />
                 WEDDING &amp; EVENT CELEBRATIONS
               </div>
               <h3 className="text-2xl sm:text-4xl xl:text-5xl font-serif font-light leading-snug">
-                Planning a Wedding or Celebration?
+                <WordReveal text="Planning a Wedding or Celebration?" />
               </h3>
-              <p className="text-xs sm:text-sm xl:text-base text-[#F3EDE2]/90 font-light">
+              <p className="gsap-fade-up text-xs sm:text-sm xl:text-base text-[#F3EDE2]/90 font-light">
                 Connect with our team to explore venue layouts, stage designs, lighting setups, and date availability.
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center justify-center gap-3 xl:gap-4">
+            <div className="gsap-fade-up flex flex-wrap items-center justify-center gap-3 xl:gap-4 w-full md:w-auto">
               <button
                 onClick={() => onOpenInquiry()}
-                className="px-7 xl:px-9 py-3.5 xl:py-4 rounded-full bg-[#FAF7F2] text-[#721B24] hover:bg-[#F3EDE2] text-xs xl:text-sm uppercase tracking-widest font-semibold transition-all shadow-xl hover:scale-105 cursor-pointer"
+                className="w-full sm:w-auto px-7 xl:px-9 py-3.5 xl:py-4 rounded-full bg-[#FAF7F2] text-[#721B24] hover:bg-[#F3EDE2] text-xs xl:text-sm uppercase tracking-widest font-semibold transition-all shadow-xl hover:scale-105 cursor-pointer"
               >
                 Schedule Venue Visit
               </button>
               <a
                 href="tel:+918155089958"
-                className="px-5 xl:px-6 py-3.5 xl:py-4 rounded-full border border-[#FAF7F2]/40 hover:border-[#D4AF37] text-[#FAF7F2] text-xs xl:text-sm uppercase tracking-widest font-medium transition-all flex items-center gap-2 cursor-pointer"
+                className="w-full sm:w-auto justify-center px-5 xl:px-6 py-3.5 xl:py-4 rounded-full border border-[#FAF7F2]/40 hover:border-[#D4AF37] text-[#FAF7F2] text-xs xl:text-sm uppercase tracking-widest font-medium transition-all flex items-center gap-2 cursor-pointer"
               >
                 <Phone className="w-3.5 h-3.5 text-[#D4AF37]" />
                 <span>+91 81550 89958</span>
               </a>
               <a
                 href="tel:+919898563788"
-                className="px-5 xl:px-6 py-3.5 xl:py-4 rounded-full border border-[#FAF7F2]/40 hover:border-[#D4AF37] text-[#FAF7F2] text-xs xl:text-sm uppercase tracking-widest font-medium transition-all flex items-center gap-2 cursor-pointer"
+                className="w-full sm:w-auto justify-center px-5 xl:px-6 py-3.5 xl:py-4 rounded-full border border-[#FAF7F2]/40 hover:border-[#D4AF37] text-[#FAF7F2] text-xs xl:text-sm uppercase tracking-widest font-medium transition-all flex items-center gap-2 cursor-pointer"
               >
                 <Phone className="w-3.5 h-3.5 text-[#D4AF37]" />
                 <span>+91 98985 63788</span>

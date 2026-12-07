@@ -202,7 +202,7 @@ export const ContactView: React.FC<ContactViewProps> = ({ onOpenInquiry }) => {
               </div>
 
               {/* Address Card (bg-[#FAF7F2] stands out crisply on darker cream) */}
-              <div className="gsap-scale-in p-6 sm:p-8 rounded-3xl bg-[#FAF7F2] border border-[#C5A880]/40 space-y-4 shadow-sm">
+              <div className="gsap-scale-in p-5 sm:p-8 rounded-3xl bg-[#FAF7F2] border border-[#C5A880]/40 space-y-4 shadow-sm">
               <div className="flex items-start gap-3">
                 <MapPin className="w-5 h-5 text-[#721B24] flex-none mt-1" />
                 <div className="space-y-1">
@@ -232,10 +232,10 @@ export const ContactView: React.FC<ContactViewProps> = ({ onOpenInquiry }) => {
                     <a href="tel:+919898563788" className="hover:text-[#721B24] transition-colors">+91 98985 63788</a>
                   </div>
                 </div>
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
                   <Mail className="w-4 h-4 text-[#C5A880] flex-none" />
                   <span className="font-semibold text-[#2A1C16]">EMAIL:</span>
-                  <a href="mailto:asopalavgreens03@gmail.com" className="hover:text-[#721B24] transition-colors lowercase">asopalavgreens03@gmail.com</a>
+                  <a href="mailto:asopalavgreens03@gmail.com" className="hover:text-[#721B24] transition-colors lowercase break-all">asopalavgreens03@gmail.com</a>
                 </div>
               </div>
             </div>
@@ -380,10 +380,10 @@ export const ContactView: React.FC<ContactViewProps> = ({ onOpenInquiry }) => {
                     onChange={(e) => setGuestCount(Number(e.target.value))}
                     className="w-full accent-[#721B24] cursor-pointer"
                   />
-                  <div className="flex justify-between text-[10px] font-mono text-[#5C3D2E]/70">
-                    <span>150 (Intimate)</span>
+                  <div className="flex justify-between gap-2 text-[9px] sm:text-[10px] font-mono text-[#5C3D2E]/70">
+                    <span>150<span className="hidden sm:inline"> (Intimate)</span></span>
                     <span>1,500 (Grand)</span>
-                    <span>3,500 (Mega Celebration)</span>
+                    <span>3,500<span className="hidden sm:inline"> (Mega Celebration)</span><span className="sm:hidden"> (Max)</span></span>
                   </div>
                 </div>
 

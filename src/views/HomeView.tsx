@@ -303,7 +303,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onOpenInquiry })
                         BRIDAL &amp; FAMILY ROOMS
                       </div>
                       <h3 className="text-2xl font-serif text-[#2A1C16] leading-tight">
-                        <WordReveal text="10 Dedicated Luxury Rooms" />
+                        10 Dedicated Luxury Rooms
                       </h3>
                       <p className="text-sm text-[#5C3D2E] font-sans font-light leading-relaxed">
                         We provide 10 air-conditioned en-suite rooms for the bride, groom, and immediate family members. Conveniently located near the event spaces, these rooms ensure complete privacy and ease throughout the wedding festivities.
@@ -338,7 +338,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onOpenInquiry })
                         SMOOTH ARRIVALS
                       </div>
                       <h3 className="text-2xl font-serif text-[#2A1C16] leading-tight">
-                        <WordReveal text="Valet Parking" />
+                        Valet Parking
                       </h3>
                       <p className="text-sm text-[#5C3D2E] font-sans font-light leading-relaxed">
                         Dedicated drop-off areas and smooth entry-exit gates managed by professional valet staff. Includes ample on-site parking and an expansive avenue for grand baraat processions.
@@ -373,8 +373,8 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onOpenInquiry })
                         POWER &amp; STAGING
                       </div>
                       <h3 className="text-2xl font-serif text-[#2A1C16] leading-tight">
-                        <WordReveal text="High-Capacity Power &" />{' '}
-                        <span className="italic font-normal"><WordReveal text="Setup Support" /></span>
+                        High-Capacity Power &amp;{' '}
+                        <span className="italic font-normal">Setup Support</span>
                       </h3>
                       <p className="text-sm text-[#5C3D2E] font-sans font-light leading-relaxed">
                         Reliable high-capacity power supply with dual synchronized DG backup for flawless sound, stage lighting, and climate control. Designed to handle heavy LED walls, hydraulic stages, and full wedding production.
@@ -521,13 +521,13 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onOpenInquiry })
             </button>
           </div>
 
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5 xl:gap-6">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-5 xl:gap-6">
             {EVENT_GALLERY_CATEGORIES.map((cat) => (
               <button
                 key={cat.key}
                 type="button"
                 onClick={() => onNavigate(`/gallery?category=${cat.key}`)}
-                className="gsap-scale-in group relative aspect-[4/3] rounded-2xl sm:rounded-3xl overflow-hidden border border-[#C5A880]/40 bg-[#2A1C16] shadow-md hover:shadow-2xl transition-all duration-500 text-left cursor-pointer"
+                className="gsap-scale-in group relative aspect-square sm:aspect-[4/3] rounded-2xl sm:rounded-3xl overflow-hidden border border-[#C5A880]/40 bg-[#2A1C16] shadow-md hover:shadow-2xl transition-all duration-500 text-left cursor-pointer"
               >
                 <img
                   src={cat.image}
@@ -537,15 +537,15 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onOpenInquiry })
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#140B08]/95 via-[#1C110D]/75 via-55% to-transparent" />
 
-                <div className="absolute top-3 right-3 sm:top-4 sm:right-4 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#FAF7F2]/90 backdrop-blur-md border border-[#C5A880]/50 flex items-center justify-center text-[#721B24] group-hover:bg-[#721B24] group-hover:text-[#FAF7F2] transition-colors duration-300 shadow-md">
+                <div className="absolute top-2.5 right-2.5 sm:top-4 sm:right-4 w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-[#FAF7F2]/90 backdrop-blur-md border border-[#C5A880]/50 flex items-center justify-center text-[#721B24] group-hover:bg-[#721B24] group-hover:text-[#FAF7F2] transition-colors duration-300 shadow-md">
                   <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                 </div>
 
-                <div className="absolute bottom-3 left-3 right-3 sm:bottom-5 sm:left-5 sm:right-5 space-y-0.5 sm:space-y-1 drop-shadow-[0_2px_4px_rgba(0,0,0,0.85)]">
+                <div className="absolute bottom-2.5 left-2.5 right-2.5 sm:bottom-5 sm:left-5 sm:right-5 space-y-0.5 sm:space-y-1 drop-shadow-[0_2px_4px_rgba(0,0,0,0.85)]">
                   <div className="text-[9px] sm:text-[10px] font-mono text-[#F5DFA0] uppercase tracking-widest truncate font-medium">
                     {cat.subtitle}
                   </div>
-                  <h3 className="text-base sm:text-xl xl:text-2xl font-serif font-medium text-[#FAF7F2] leading-snug">
+                  <h3 className="text-sm sm:text-xl xl:text-2xl font-serif font-medium text-[#FAF7F2] leading-snug">
                     {cat.label}
                   </h3>
                 </div>
