@@ -179,14 +179,23 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenInquiry }) => 
         </div>
 
         {/* Bottom Copyright Centered */}
-        <div className="pt-8 flex items-center justify-center text-center text-xs font-mono text-[#FAF7F2]/50">
-          <p>
-            © {new Date().getFullYear()} ASOPALAV GREENS BANQUET &amp; PARTY PLOT. ALL RIGHTS RESERVED.
+        <div className="pt-8 flex items-center justify-center text-center text-xs font-mono text-[#FAF7F2]/60">
+          <p className="leading-relaxed">
+            © {new Date().getFullYear()} All Rights Reserved by Asopalav Greens Banquet &amp; Party Plot. | Developed by{' '}
+            <a
+              href="https://shriiitrackingsolution.in/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#FAF7F2]/85 hover:text-[#D4AF37] font-semibold transition-colors duration-300 underline-offset-4 hover:underline"
+            >
+              Shriii&nbsp;Tracking&nbsp;Solution
+            </a>
           </p>
         </div>
       </div>
     </footer>
   );
 };
+
 
 export default Footer;
