@@ -51,7 +51,7 @@ export const FAQS: FAQItem[] = [
   {
     question: 'How can I contact Asopalav Greens Banquet & Party Plot in Vadodara?',
     answer:
-      'You can reach our team via telephone at +91 81550 89958 / +91 98985 63788 or WhatsApp, or visit us in person at Sevasi - Canal Road, opp. Athletes Arena, near Jalsa Apartment, Vadodara, Gujarat 391101 (Google Plus Code: 845F+J3 Vadodara).',
+      'You can reach our team via telephone at +91 81550 89958 / +91 98985 63788 or WhatsApp, or visit us in person at Sevasi - Canal Road, opp. Athletes Arena, near Jalsa Apartment, Vadodara, Gujarat 391101.',
     category: 'Contact',
   },
 ];

@@ -38,11 +38,24 @@ export const GalleryView: React.FC<GalleryViewProps> = ({
   const [isMasonryReady, setIsMasonryReady] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const gridRef = useRef<HTMLDivElement>(null);
+  const gallerySectionRef = useRef<HTMLElement>(null);
   const masonryInstance = useRef<any>(null);
+
+  const scrollToGalleryGrid = useCallback(() => {
+    if (gallerySectionRef.current) {
+      gallerySectionRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }, []);
 
   useEffect(() => {
     setSelectedFilter(initialFilter);
-  }, [initialFilter]);
+    if (initialFilter !== 'all') {
+      const timer = setTimeout(() => {
+        scrollToGalleryGrid();
+      }, 120);
+      return () => clearTimeout(timer);
+    }
+  }, [initialFilter, scrollToGalleryGrid]);
 
   const filters: { key: 'all' | EventCategory; label: string }[] = [
     { key: 'all', label: 'All Photos' },
@@ -267,7 +280,10 @@ export const GalleryView: React.FC<GalleryViewProps> = ({
               {filters.map((f) => (
                 <button
                   key={f.key}
-                  onClick={() => setSelectedFilter(f.key)}
+                  onClick={() => {
+                    setSelectedFilter(f.key);
+                    requestAnimationFrame(() => scrollToGalleryGrid());
+                  }}
                   className={`px-4 py-2 xl:px-5 xl:py-2.5 rounded-full text-xs xl:text-sm font-sans tracking-wider uppercase transition-all cursor-pointer ${
                     selectedFilter === f.key
                       ? 'bg-[#721B24] text-[#FAF7F2] font-semibold border border-[#C5A880]/50 shadow-md'
@@ -283,7 +299,12 @@ export const GalleryView: React.FC<GalleryViewProps> = ({
       </section>
 
       {/* Masonry Photo Grid — Slightly Darker Cream bg-[#F3EDE2] */}
-      <section className="w-full bg-[#F3EDE2] py-14 sm:py-20 xl:py-24 border-b border-[#C5A880]/30">
+      <section
+        ref={gallerySectionRef}
+        id="gallery-grid-section"
+        style={{ scrollMarginTop: 'calc(var(--nav-height) + 16px)' }}
+        className="w-full bg-[#F3EDE2] py-14 sm:py-20 xl:py-24 border-b border-[#C5A880]/30"
+      >
         <div className="px-4 sm:px-8 xl:px-12 max-w-7xl xl:max-w-[1440px] 2xl:max-w-[1680px] mx-auto">
           <div
             ref={gridRef}

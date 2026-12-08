@@ -221,24 +221,6 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onOpenInquiry })
         onOpenInquiry={(venueName) => onOpenInquiry(venueName)}
       />
 
-      {/* 3.5. 10 Luxury Rooms Highlight — Natural Cream bg-[#FAF7F2] */}
-      <section className="w-full bg-[#FAF7F2] py-14 sm:py-20 xl:py-24 border-b border-[#C5A880]/30">
-        <div className="px-4 sm:px-8 xl:px-12 max-w-4xl xl:max-w-5xl mx-auto text-center space-y-4 sm:space-y-5">
-          <div className="gsap-fade-up inline-flex items-center justify-center gap-2 text-xs xl:text-sm font-mono text-[#721B24] tracking-[0.25em] uppercase">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#721B24]" />
-            <span>10 LUXURY ROOMS • ON-SITE STAY</span>
-          </div>
-
-          <h2 className="text-3xl sm:text-5xl xl:text-6xl font-serif italic text-[#721B24] font-light tracking-tight">
-            <WordReveal text="Luxurious Rooms" />
-          </h2>
-
-          <p className="gsap-fade-up text-sm sm:text-base xl:text-lg text-[#5C3D2E] font-sans font-light leading-relaxed max-w-3xl mx-auto">
-            Celebrate weddings, milestone gatherings, and corporate retreats with our 10 finely appointed, spacious luxury rooms. Experience effortless comfort, attentive service, and warm hospitality throughout your stay.
-          </p>
-        </div>
-      </section>
-
       {/* 4. Facilities & Hospitality Support — Natural Cream bg-[#FAF7F2] */}
       <section className="w-full bg-[#FAF7F2] py-16 sm:py-24 xl:py-28">
         <div className="px-4 sm:px-8 xl:px-12 max-w-7xl xl:max-w-[1440px] 2xl:max-w-[1680px] mx-auto">
@@ -521,36 +503,42 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onOpenInquiry })
             </button>
           </div>
 
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-5 xl:gap-6">
-            {EVENT_GALLERY_CATEGORIES.map((cat) => (
-              <button
-                key={cat.key}
-                type="button"
-                onClick={() => onNavigate(`/gallery?category=${cat.key}`)}
-                className="gsap-scale-in group relative aspect-square sm:aspect-[4/3] rounded-2xl sm:rounded-3xl overflow-hidden border border-[#C5A880]/40 bg-[#2A1C16] shadow-md hover:shadow-2xl transition-all duration-500 text-left cursor-pointer"
-              >
-                <img
-                  src={cat.image}
-                  alt={cat.label}
-                  loading="lazy"
-                  className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#140B08]/95 via-[#1C110D]/75 via-55% to-transparent" />
-
-                <div className="absolute top-2.5 right-2.5 sm:top-4 sm:right-4 w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-[#FAF7F2]/90 backdrop-blur-md border border-[#C5A880]/50 flex items-center justify-center text-[#721B24] group-hover:bg-[#721B24] group-hover:text-[#FAF7F2] transition-colors duration-300 shadow-md">
-                  <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-                </div>
-
-                <div className="absolute bottom-2.5 left-2.5 right-2.5 sm:bottom-5 sm:left-5 sm:right-5 space-y-0.5 sm:space-y-1 drop-shadow-[0_2px_4px_rgba(0,0,0,0.85)]">
-                  <div className="text-[9px] sm:text-[10px] font-mono text-[#F5DFA0] uppercase tracking-widest truncate font-medium">
-                    {cat.subtitle}
+          {/* Bento Collage Gallery Grid */}
+          <div className="grid grid-cols-2 md:grid-cols-12 gap-2.5 sm:gap-3.5 xl:gap-4 auto-rows-[130px] sm:auto-rows-[160px] lg:auto-rows-[180px] xl:auto-rows-[200px]">
+            {[
+              { key: 'weddings', span: 'col-span-2 md:col-span-6 md:row-span-2' },
+              { key: 'sangeet-sandhya', span: 'col-span-2 md:col-span-6 md:row-span-1' },
+              { key: 'mehendi', span: 'col-span-1 md:col-span-2 md:row-span-1' },
+              { key: 'haldi', span: 'col-span-1 md:col-span-2 md:row-span-1' },
+              { key: 'graha-shanti', span: 'col-span-2 md:col-span-2 md:row-span-1' },
+              { key: 'birthday-party', span: 'col-span-1 md:col-span-6 md:row-span-1' },
+              { key: 'reception', span: 'col-span-1 md:col-span-6 md:row-span-2' },
+              { key: 'corporate', span: 'col-span-2 md:col-span-6 md:row-span-1' },
+            ].map(({ key, span }) => {
+              const cat = EVENT_GALLERY_CATEGORIES.find((c) => c.key === key);
+              if (!cat) return null;
+              return (
+                <button
+                  key={cat.key}
+                  type="button"
+                  onClick={() => onNavigate(`/gallery?category=${cat.key}`)}
+                  className={`gsap-scale-in group relative overflow-hidden rounded-xl sm:rounded-2xl border border-[#C5A880]/40 bg-[#2A1C16] shadow-md hover:shadow-2xl transition-all duration-500 cursor-pointer ${span}`}
+                >
+                  <img
+                    src={cat.image}
+                    alt={cat.label}
+                    loading="lazy"
+                    className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
+                  />
+                  <div className="absolute inset-0 bg-[#140B08]/40 group-hover:bg-[#140B08]/55 transition-colors duration-300" />
+                  <div className="absolute inset-0 flex items-center justify-center p-3 text-center">
+                    <h3 className="text-xl sm:text-2xl lg:text-3xl xl:text-4xl font-serif italic font-normal text-[#FAF7F2] drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)] tracking-wide">
+                      {cat.label}
+                    </h3>
                   </div>
-                  <h3 className="text-sm sm:text-xl xl:text-2xl font-serif font-medium text-[#FAF7F2] leading-snug">
-                    {cat.label}
-                  </h3>
-                </div>
-              </button>
-            ))}
+                </button>
+              );
+            })}
           </div>
         </div>
       </section>

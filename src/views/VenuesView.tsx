@@ -418,99 +418,103 @@ export const VenuesView: React.FC<VenuesViewProps> = ({
             </div>
           </section>
 
-            {isBanquet && (
-              <section
-                aria-label="Hall Specifications"
-                className="w-full py-12 sm:py-16 xl:py-20 bg-[#FAF7F2] border-b border-[#C5A880]/30"
-              >
-                <div className="px-4 sm:px-8 xl:px-12 max-w-7xl xl:max-w-[1440px] 2xl:max-w-[1680px] mx-auto">
-                  <div className="mb-8 sm:mb-10">
-                    <div className="gsap-fade-up text-[11px] xl:text-xs font-mono text-[#721B24] tracking-[0.2em] sm:tracking-[0.25em] uppercase mb-2">
-                      INDOOR BANQUET • CAPACITY &amp; DIMENSIONS
-                    </div>
-                    <h3 className="text-2xl sm:text-3xl xl:text-4xl font-serif italic text-[#2A1C16] font-light tracking-tight">
-                      <WordReveal text="Specifications - The Banquet" />
-                    </h3>
+            <section
+              aria-label={isBanquet ? 'Hall Specifications' : 'Lawn Specifications'}
+              className="w-full py-12 sm:py-16 xl:py-20 bg-[#FAF7F2] border-b border-[#C5A880]/30"
+            >
+              <div className="px-4 sm:px-8 xl:px-12 max-w-7xl xl:max-w-[1440px] 2xl:max-w-[1680px] mx-auto">
+                <div className="mb-8 sm:mb-10">
+                  <div className="gsap-fade-up text-[11px] xl:text-xs font-mono text-[#721B24] tracking-[0.2em] sm:tracking-[0.25em] uppercase mb-2">
+                    {isBanquet ? 'INDOOR BANQUET • CAPACITY & DIMENSIONS' : 'OPEN-AIR PARTY PLOT • CAPACITY & DIMENSIONS'}
                   </div>
-
-                  {/* Desktop / Tablet Horizontal Table */}
-                  <div className="gsap-fade-up hidden md:block overflow-x-auto">
-                    <table className="w-full text-center border-collapse">
-                      <thead>
-                        <tr className="border-b border-[#C5A880]/50">
-                          {[
-                            'Dimensions',
-                            'Area(sq. ft.)',
-                            'Theatre',
-                            'Classroom',
-                            'Round Table 6 ft',
-                            'Crescent',
-                            'Reception',
-                            'Events',
-                          ].map((header) => (
-                            <th
-                              key={header}
-                              className="py-3.5 px-3 text-xs lg:text-sm xl:text-base font-sans font-semibold text-[#721B24] tracking-wide whitespace-nowrap"
-                            >
-                              {header}
-                            </th>
-                          ))}
-                        </tr>
-                      </thead>
-                      <tbody>
-                        <tr>
-                          {[
-                            '120 x 75 x 17',
-                            '9000',
-                            '600',
-                            '200',
-                            '300',
-                            '240',
-                            '800',
-                            '400',
-                          ].map((value, i) => (
-                            <td
-                              key={i}
-                              className="py-4 px-3 text-sm lg:text-base xl:text-lg font-sans text-[#5C3D2E] whitespace-nowrap"
-                            >
-                              {value}
-                            </td>
-                          ))}
-                        </tr>
-                      </tbody>
-                    </table>
-                  </div>
-
-                  {/* Mobile Responsive Row List */}
-                  <div className="gsap-scale-in md:hidden rounded-2xl border border-[#C5A880]/40 overflow-hidden bg-[#FAF7F2]">
-                    {[
-                      { label: 'Dimensions', value: '120 x 75 x 17' },
-                      { label: 'Area(sq. ft.)', value: '9000' },
-                      { label: 'Theatre', value: '600' },
-                      { label: 'Classroom', value: '200' },
-                      { label: 'Round Table 6 ft', value: '300' },
-                      { label: 'Crescent', value: '240' },
-                      { label: 'Reception', value: '800' },
-                      { label: 'Events', value: '400' },
-                    ].map((row, i) => (
-                      <div
-                        key={row.label}
-                        className={`flex items-center justify-between px-4 py-3 text-sm ${
-                          i % 2 === 0 ? 'bg-[#F3EDE2]/60' : 'bg-[#FAF7F2]'
-                        } border-b border-[#C5A880]/20 last:border-b-0`}
-                      >
-                        <span className="font-sans font-semibold text-[#721B24]">
-                          {row.label}
-                        </span>
-                        <span className="font-sans text-[#5C3D2E] font-medium">
-                          {row.value}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
+                  <h3 className="text-2xl sm:text-3xl xl:text-4xl font-serif italic text-[#2A1C16] font-light tracking-tight">
+                    <WordReveal text={isBanquet ? 'Specifications - The Banquet' : 'Specifications - The Lawn'} />
+                  </h3>
                 </div>
-              </section>
-            )}
+
+                {/* Desktop / Tablet Horizontal Table */}
+                <div className="gsap-fade-up hidden md:block overflow-x-auto">
+                  <table className="w-full text-center border-collapse">
+                    <thead>
+                      <tr className="border-b border-[#C5A880]/50">
+                        {(isBanquet
+                          ? [
+                              'Dimensions',
+                              'Area(sq. ft.)',
+                              'Theatre',
+                              'Classroom',
+                              'Round Table 6 ft',
+                              'Events',
+                            ]
+                          : [
+                              'Area(sq. ft.)',
+                              'Lawn Seating',
+                              'Rooms',
+                              'Parking',
+                            ]
+                        ).map((header) => (
+                          <th
+                            key={header}
+                            className="py-3.5 px-3 text-xs lg:text-sm xl:text-base font-sans font-semibold text-[#721B24] tracking-wide whitespace-nowrap"
+                          >
+                            {header}
+                          </th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        {(isBanquet
+                          ? ['120 x 75 x 17', '9000', '600', '200', '300', '400']
+                          : ['30,000', '1,200', '10 Luxury Rooms', 'Ample & Valet']
+                        ).map((value, i) => (
+                          <td
+                            key={i}
+                            className="py-4 px-3 text-sm lg:text-base xl:text-lg font-sans text-[#5C3D2E] whitespace-nowrap"
+                          >
+                            {value}
+                          </td>
+                        ))}
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                {/* Mobile Responsive Row List */}
+                <div className="gsap-scale-in md:hidden rounded-2xl border border-[#C5A880]/40 overflow-hidden bg-[#FAF7F2]">
+                  {(isBanquet
+                    ? [
+                        { label: 'Dimensions', value: '120 x 75 x 17' },
+                        { label: 'Area(sq. ft.)', value: '9000' },
+                        { label: 'Theatre', value: '600' },
+                        { label: 'Classroom', value: '200' },
+                        { label: 'Round Table 6 ft', value: '300' },
+                        { label: 'Events', value: '400' },
+                      ]
+                    : [
+                        { label: 'Area(sq. ft.)', value: '30,000' },
+                        { label: 'Lawn Seating', value: '1,200' },
+                        { label: 'Rooms', value: '10 Luxury Rooms' },
+                        { label: 'Parking', value: 'Ample & Valet' },
+                      ]
+                  ).map((row, i) => (
+                    <div
+                      key={row.label}
+                      className={`flex items-center justify-between px-4 py-3 text-sm ${
+                        i % 2 === 0 ? 'bg-[#F3EDE2]/60' : 'bg-[#FAF7F2]'
+                      } border-b border-[#C5A880]/20 last:border-b-0`}
+                    >
+                      <span className="font-sans font-semibold text-[#721B24]">
+                        {row.label}
+                      </span>
+                      <span className="font-sans text-[#5C3D2E] font-medium">
+                        {row.value}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </section>
           </React.Fragment>
         );
       })}

@@ -148,7 +148,7 @@ export const PinnedSpaces: React.FC<PinnedSpacesProps> = ({
                         </div>
                         <div className="flex items-center gap-3 text-xs sm:text-sm xl:text-base text-[#D4AF37]/90 font-sans pt-2 border-t border-[#C5A880]/20">
                           <span className="w-1.5 h-1.5 rounded-full bg-[#C5A880] flex-none" />
-                          <span>Pillar-free vista • Centralized AC • Dedicated indoor dining promenade</span>
+                          <span>Pillar-free vista • Fully Air-Conditioned • Dedicated indoor dining promenade</span>
                         </div>
                       </>
                     ) : (
@@ -175,7 +175,7 @@ export const PinnedSpaces: React.FC<PinnedSpacesProps> = ({
                         </div>
                         <div className="flex items-center gap-3 text-xs sm:text-sm xl:text-base text-[#D4AF37]/90 font-sans pt-2 border-t border-[#C5A880]/20">
                           <span className="w-1.5 h-1.5 rounded-full bg-[#C5A880] flex-none" />
-                          <span>Natural carpet grass • Sub-soil drainage</span>
+                          <span>Lush green carpet • Dedicated buffet & dining zone • Custom stage space</span>
                         </div>
                       </>
                     )}
@@ -203,6 +203,22 @@ export const PinnedSpaces: React.FC<PinnedSpacesProps> = ({
               </div>
             );
           })}
+        </div>
+
+        {/* 10 Luxury Rooms Highlight */}
+        <div className="my-12 sm:my-16 xl:my-20 py-10 sm:py-14 px-4 sm:px-8 rounded-3xl bg-[#FAF7F2] border border-[#C5A880]/40 text-center space-y-4 sm:space-y-5 shadow-sm">
+          <div className="gsap-fade-up inline-flex items-center justify-center gap-2 text-xs xl:text-sm font-mono text-[#721B24] tracking-[0.25em] uppercase">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#721B24]" />
+            <span>10 LUXURY ROOMS • ON-SITE STAY</span>
+          </div>
+
+          <h3 className="text-3xl sm:text-5xl xl:text-6xl font-serif italic text-[#721B24] font-light tracking-tight">
+            <WordReveal text="Luxurious Rooms" />
+          </h3>
+
+          <p className="gsap-fade-up text-sm sm:text-base xl:text-lg text-[#5C3D2E] font-sans font-light leading-relaxed max-w-3xl mx-auto">
+            Celebrate weddings, milestone gatherings, and corporate retreats with our 10 finely appointed, spacious luxury rooms. Experience effortless comfort, attentive service, and warm hospitality throughout your stay.
+          </p>
         </div>
 
         {/* Combined Full Estate Option */}

@@ -216,10 +216,6 @@ export const ContactView: React.FC<ContactViewProps> = ({ onOpenInquiry }) => {
 
               <div className="pt-2 border-t border-[#C5A880]/30 space-y-2.5 text-xs font-mono text-[#5C3D2E]">
                 <div className="flex items-center gap-2">
-                  <Compass className="w-4 h-4 text-[#C5A880] flex-none" />
-                  <span>PLUS CODE: 845F+J3 Vadodara, Gujarat</span>
-                </div>
-                <div className="flex items-center gap-2">
                   <Clock className="w-4 h-4 text-[#C5A880] flex-none" />
                   <span>OFFICE HOURS: 9:30 AM – 7:00 PM (OPEN DAILY)</span>
                 </div>
@@ -245,14 +241,10 @@ export const ContactView: React.FC<ContactViewProps> = ({ onOpenInquiry }) => {
               <div className="gsap-fade-up text-xs font-mono text-[#5C3D2E] tracking-widest uppercase">
                 TRANSIT TIMELINES
               </div>
-              <div className="gsap-stagger grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3 text-center">
+              <div className="gsap-stagger grid grid-cols-3 gap-2 sm:gap-3 text-center">
                 <div className="p-2.5 sm:p-4 rounded-xl sm:rounded-2xl bg-white border border-[#C5A880]/30">
                   <div className="text-sm sm:text-xl font-serif font-bold text-[#721B24]">20 MIN</div>
                   <div className="text-[9px] sm:text-[10px] font-mono text-[#5C3D2E] uppercase mt-0.5 sm:mt-1">Alkapuri</div>
-                </div>
-                <div className="p-2.5 sm:p-4 rounded-xl sm:rounded-2xl bg-white border border-[#C5A880]/30">
-                  <div className="text-sm sm:text-xl font-serif font-bold text-[#721B24]">32 MIN</div>
-                  <div className="text-[9px] sm:text-[10px] font-mono text-[#5C3D2E] uppercase mt-0.5 sm:mt-1">BDQ Airport</div>
                 </div>
                 <div className="p-2.5 sm:p-4 rounded-xl sm:rounded-2xl bg-white border border-[#C5A880]/30">
                   <div className="text-sm sm:text-xl font-serif font-bold text-[#721B24]">22 MIN</div>

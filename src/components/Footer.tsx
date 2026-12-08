@@ -72,15 +72,15 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenInquiry }) => 
             <h3 className="text-xl sm:text-2xl md:text-3xl xl:text-4xl font-serif font-light leading-snug max-w-xl xl:max-w-2xl">
               <a className="text-[#FAF7F2] hover:text-[#ffffff] transition-colors cursor-pointer" target="_blank" rel="noopener noreferrer" href="https://maps.app.goo.gl/7GF5DqUVsYPV5fwn7">Sevasi - Canal Road, opp. Athletes Arena, near Jalsa Apartment, Vadodara, Gujarat 391101</a>
             </h3>
-            <div className="pt-2 flex flex-wrap items-center justify-center md:justify-start gap-3 sm:gap-6 text-xs xl:text-sm font-mono text-[#FAF7F2]/70">
+            <div className="pt-2 flex flex-wrap items-center justify-center md:justify-start gap-2.5 sm:gap-4 text-xs xl:text-sm font-mono text-[#FAF7F2]/70">
               <span className="flex items-center gap-2">
                 <Compass className="w-4 h-4 text-[#C5A880]" />
-                PLUS CODE: 845F+J3 Vadodara
+                20 MIN FROM ALKAPURI
               </span>
               <span>•</span>
-              <span>20 MIN FROM ALKAPURI</span>
+              <span>5-7 MIN FROM NILAMBER CIRCLE</span>
               <span>•</span>
-              <span>32 MIN FROM BDQ AIRPORT</span>
+              <span>22 MIN FROM VADODARA RLY</span>
             </div>
           </div>
 
